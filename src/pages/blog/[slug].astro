@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { articles, versHtml } from '../../lib/textes.js';
+
+export function getStaticPaths() {
+  return articles.map((a, i) => ({
+    params: { slug: a.slug },
+    props: { a, precedent: articles[i - 1], suivant: articles[i + 1] },
+  }));
+}
+const { a, precedent, suivant } = Astro.props;
+---
+<Base titre={`${a.titre} | Agence Web JeGO`} description={a.extrait}>
+  <section class="hero court">
+    <div class="inner">
+      <div class="texte">
+        <span class="repere">{a.repere}</span>
+        <h1 style="font-size: clamp(2.2rem, 4.6vw, 4rem)">{a.titre}</h1>
+      </div>
+    </div>
+  </section>
+  <section class="section claire">
+    <div class="article-corps">
+      <div class="texte" set:html={versHtml(a.corps)} />
+    </div>
+    <nav class="voisins" aria-label="Articles">
+      {precedent && (
+        <a href={`/blog/${precedent.slug}/`}><span class="sens" aria-hidden="true">←</span><span class="repere">{precedent.repere}</span><span class="t">{precedent.titre}</span></a>
+      )}
+      {suivant && (
+        <a class="suivant" href={`/blog/${suivant.slug}/`}><span class="sens" aria-hidden="true">→</span><span class="repere">{suivant.repere}</span><span class="t">{suivant.titre}</span></a>
+      )}
+    </nav>
+  </section>
+</Base>

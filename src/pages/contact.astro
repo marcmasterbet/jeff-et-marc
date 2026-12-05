@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { texte, insecables } from '../lib/textes.js';
+import { Marked } from 'marked';
+
+// Texte de Jeff, mot pour mot. Les intitulés « Nom : », « Prénom : »… deviennent les étiquettes des champs.
+const md = texte('contact');
+const titre = insecables(md.match(/^# (.+)$/m)![1]);
+const intro = md.split('\n\n')[1];
+const introHtml = new Marked({ gfm: true }).parse(insecables(intro)) as string;
+const champs = [...md.matchAll(/^\*([^*\n]+ :)\*$/gm)].map((m) => m[1]);
+const bouton = md.match(/^\*\[([^\]]+)\]\*$/m)![1];
+const types: Record<string, { type: string; name: string; auto: string }> = {
+  'Nom :': { type: 'text', name: 'nom', auto: 'family-name' },
+  'Prénom :': { type: 'text', name: 'prenom', auto: 'given-name' },
+  'Adresse e-mail :': { type: 'email', name: 'email', auto: 'email' },
+  'Numéro de téléphone :': { type: 'tel', name: 'telephone', auto: 'tel' },
+};
+---
+<Base titre={`${titre} | Agence Web JeGO`} description={intro.replace(/\\\n/g, ' ')}>
+  <section class="hero court">
+    <div class="inner">
+      <div class="texte">
+        <h1>{titre}</h1>
+        <Fragment set:html={introHtml} />
+      </div>
+      <!-- Envoi du formulaire : à brancher (service d'envoi d'e-mails à choisir avec Marc). -->
+      <form class="formulaire" method="post" action="#" onsubmit="return false;">
+        {champs.map((c) => {
+          const t = types[c] ?? { type: 'text', name: c, auto: 'off' };
+          return (
+            <div class="champ">
+              <label for={t.name}>{c}</label>
+              <input id={t.name} name={t.name} type={t.type} autocomplete={t.auto} required />
+            </div>
+          );
+        })}
+        <div class="envoyer"><button class="btn" type="submit">{bouton}<span class="fleche" aria-hidden="true">→</span></button></div>
+      </form>
+    </div>
+  </section>
+</Base>

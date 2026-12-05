@@ -1,0 +1,106 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/inter-tight';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props { titre: string; description?: string; }
+const { titre, description = '' } = Astro.props;
+const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
+const pages = [
+  { href: '/', label: 'Accueil' },
+  { href: '/a-propos/', label: 'À propos' },
+  { href: '/services/', label: 'Services' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/contact/', label: 'Contact' },
+];
+const actif = (href: string) => {
+  const h = href.replace(/\/$/, '') || '/';
+  return h === '/' ? chemin === '/' : chemin === h || chemin.startsWith(h + '/');
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="theme-color" content="#121315" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <ClientRouter />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete" id="entete" transition:persist>
+      <div class="entete-inner">
+        <a class="logo" href="/">Agence Web JeGO<span class="point" aria-hidden="true"></span></a>
+        <nav class="nav" id="nav" aria-label="Navigation principale">
+          {pages.map((p) => <a href={p.href} aria-current={actif(p.href) ? 'page' : undefined}>{p.label}</a>)}
+        </nav>
+        <a class="tel" href="tel:+33682103487">06 82 10 34 87</a>
+        <button class="menu-bouton" id="menu-bouton" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer class="pied">
+      <div class="inner">
+        <div class="coord">
+          <span class="nom">Agence Web JeGO — Ustaritz, Pays Basque</span>
+          <a href="tel:+33682103487">06 82 10 34 87</a>
+        </div>
+        <nav aria-label="Pied de page">
+          {pages.map((p) => <a href={p.href}>{p.label}</a>)}
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      function init() {
+        const entete = document.getElementById('entete');
+        const bouton = document.getElementById('menu-bouton');
+        if (!entete || !bouton) return;
+        // la barre se remplit dès qu'on quitte le haut de page
+        // barre transparente seulement au-dessus d'un grand en-tête sombre
+        const surHero = !!document.querySelector('#contenu > .hero:first-child, #contenu > #intro + .hero');
+        const majEntete = () => entete.classList.toggle('plein', !surHero || window.scrollY > 40);
+        majEntete();
+        window.addEventListener('scroll', majEntete, { passive: true });
+        // menu sur téléphone
+        bouton.onclick = () => {
+          const ouvert = entete.classList.toggle('ouvert');
+          bouton.setAttribute('aria-expanded', String(ouvert));
+        };
+        entete.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => {
+          entete.classList.remove('ouvert');
+          bouton.setAttribute('aria-expanded', 'false');
+        }));
+        // lien actif mis à jour après une navigation fluide
+        const chemin = location.pathname.replace(/\/$/, '') || '/';
+        entete.querySelectorAll('.nav a').forEach((a) => {
+          const h = (a.getAttribute('href') || '').replace(/\/$/, '') || '/';
+          const ok = h === '/' ? chemin === '/' : chemin === h || chemin.startsWith(h + '/');
+          if (ok) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        });
+        // apparitions douces au défilement
+        const cibles = document.querySelectorAll('.texte > *, .offre, .carte-article, .faq details, .formulaire, .voisins');
+        const io = new IntersectionObserver((entrees) => {
+          entrees.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        cibles.forEach((el, i) => {
+          el.classList.add('apparait');
+          (el as HTMLElement).style.transitionDelay = `${Math.min(i % 6, 5) * 60}ms`;
+          io.observe(el);
+        });
+      }
+      document.addEventListener('astro:page-load', init);
+    </script>
+  </body>
+</html>

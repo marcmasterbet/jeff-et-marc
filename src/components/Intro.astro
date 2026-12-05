@@ -1,0 +1,117 @@
+---
+// L'entrée du site (scénario de Marc) :
+// 1. ordinateur fermé sur la table, face au visiteur ;
+// 2. scroll, clic gauche ou clic droit : il s'ouvre, l'écran montre le paysage basque ;
+// 3. nouveau scroll / clic : la caméra plonge dans l'écran ;
+// 4. on arrive sur le site, posé sur ce même paysage.
+// Les images et vidéos se déposent dans public/intro/ :
+//   ferme.jpg  (ordinateur fermé)
+//   ouverture.mp4  (fermé -> ouvert, écran allumé)
+//   plongee.mp4    (ouvert -> paysage plein écran)
+// Tant qu'elles n'y sont pas, l'intro ne s'affiche pas et le site s'ouvre directement.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const dossier = path.join(process.cwd(), 'public', 'intro');
+const existe = (f: string) => fs.existsSync(path.join(dossier, f));
+const pret = existe('ferme.jpg') && existe('ouverture.mp4') && existe('plongee.mp4');
+---
+{pret && (
+  <div id="intro" class="intro" data-etape="ferme">
+    <img class="intro-media intro-ferme" src="/intro/ferme.jpg" alt="" fetchpriority="high" />
+    <video class="intro-media intro-v1" src="/intro/ouverture.mp4" muted playsinline preload="auto"></video>
+    <video class="intro-media intro-v2" src="/intro/plongee.mp4" muted playsinline preload="auto"></video>
+    <div class="intro-signe" aria-hidden="true">
+      <svg width="26" height="40" viewBox="0 0 26 40" fill="none"><rect x="1" y="1" width="24" height="38" rx="12" stroke="currentColor" stroke-width="1.5"></rect><rect class="molette" x="11.5" y="8" width="3" height="8" rx="1.5" fill="currentColor"></rect></svg>
+    </div>
+    <button class="intro-passer" type="button" aria-label="Passer l'introduction">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"></path></svg>
+    </button>
+  </div>
+)}
+
+<style is:global>
+  .intro { position: fixed; inset: 0; z-index: 80; background: #0c0c0d; transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; }
+  .intro-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s linear; }
+  .intro[data-etape='ferme'] .intro-ferme,
+  .intro[data-etape='ouverture'] .intro-v1,
+  .intro[data-etape='ouvert'] .intro-v1,
+  .intro[data-etape='plongee'] .intro-v2,
+  .intro[data-etape='fin'] .intro-v2 { opacity: 1; }
+  .intro-signe { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); color: rgba(242, 240, 235, 0.85); transition: opacity 0.6s; }
+  .intro-signe .molette { animation: molette 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  @keyframes molette { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(12px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+  .intro[data-etape='ouverture'] .intro-signe, .intro[data-etape='plongee'] .intro-signe, .intro[data-etape='fin'] .intro-signe { opacity: 0; }
+  .intro-passer { position: absolute; right: 24px; bottom: 28px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(242, 240, 235, 0.35); background: rgba(12, 12, 13, 0.35); color: #f2f0eb; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(6px); }
+  .intro-passer:hover { border-color: #f2f0eb; }
+  .intro.partie { opacity: 0; pointer-events: none; }
+  html.intro-active, html.intro-active body { overflow: hidden; }
+</style>
+
+<script>
+  function lancerIntro() {
+    const intro = document.getElementById('intro');
+    if (!intro || intro.dataset.lancee) return;
+    intro.dataset.lancee = '1';
+    const v1 = intro.querySelector<HTMLVideoElement>('.intro-v1')!;
+    const v2 = intro.querySelector<HTMLVideoElement>('.intro-v2')!;
+    const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let dejaVue = false;
+    try { dejaVue = sessionStorage.getItem('intro-vue') === '1'; } catch {}
+
+    const terminer = () => {
+      if (intro.classList.contains('partie')) return;
+      try { sessionStorage.setItem('intro-vue', '1'); } catch {}
+      document.documentElement.classList.remove('intro-active');
+      intro.classList.add('partie');
+      document.dispatchEvent(new CustomEvent('intro:fin'));
+      setTimeout(() => intro.remove(), 1200);
+      retirer();
+    };
+    if (reduit || dejaVue || location.pathname !== '/') { intro.remove(); return; }
+
+    document.documentElement.classList.add('intro-active');
+    const etape = (e: string) => (intro.dataset.etape = e);
+
+    const avancer = () => {
+      const e = intro.dataset.etape;
+      if (e === 'ferme') {
+        etape('ouverture');
+        v1.currentTime = 0;
+        v1.play().catch(terminer);
+      } else if (e === 'ouvert') {
+        etape('plongee');
+        v2.currentTime = 0;
+        v2.play().catch(terminer);
+      }
+      // pendant une vidéo, on ignore les gestes pour ne rien sauter
+    };
+    v1.addEventListener('ended', () => etape('ouvert'));
+    v2.addEventListener('ended', () => { etape('fin'); terminer(); });
+    v1.addEventListener('error', terminer);
+    v2.addEventListener('error', terminer);
+
+    // déclencheurs : scroll, glisser sur téléphone, clic gauche, clic droit, clavier
+    let dernier = 0;
+    const geste = () => { const t = Date.now(); if (t - dernier < 700) return; dernier = t; avancer(); };
+    const molette = (ev: WheelEvent) => { ev.preventDefault(); if (ev.deltaY > 4) geste(); };
+    let y0 = 0;
+    const debutToucher = (ev: TouchEvent) => { y0 = ev.touches[0].clientY; };
+    const finToucher = (ev: TouchEvent) => { if (y0 - ev.changedTouches[0].clientY > 30) geste(); };
+    const clic = (ev: MouseEvent) => { if ((ev.target as Element).closest('.intro-passer')) return; geste(); };
+    const clicDroit = (ev: MouseEvent) => { ev.preventDefault(); geste(); };
+    const clavier = (ev: KeyboardEvent) => {
+      if (['ArrowDown', 'PageDown', ' ', 'Enter'].includes(ev.key)) { ev.preventDefault(); geste(); }
+      if (ev.key === 'Escape') terminer();
+    };
+    intro.addEventListener('wheel', molette, { passive: false });
+    intro.addEventListener('touchstart', debutToucher, { passive: true });
+    intro.addEventListener('touchend', finToucher, { passive: true });
+    intro.addEventListener('click', clic);
+    intro.addEventListener('contextmenu', clicDroit);
+    window.addEventListener('keydown', clavier);
+    intro.querySelector('.intro-passer')!.addEventListener('click', terminer);
+    function retirer() { window.removeEventListener('keydown', clavier); }
+  }
+  document.addEventListener('astro:page-load', lancerIntro);
+</script>

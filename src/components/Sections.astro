@@ -1,0 +1,23 @@
+---
+// Affiche les sections d'une page, dans l'ordre des textes de Jeff.
+// La première section devient le grand en-tête (héros) ; les suivantes
+// alternent anthracite et blanc minéral.
+import { sections, versHtml } from '../lib/textes.js';
+
+interface Props { md: string; fond?: string; ids?: Record<string, string>; court?: boolean; }
+const { md, fond, ids = {}, court = false } = Astro.props;
+const blocs = sections(md).map((s) => {
+  const id = Object.entries(ids).find(([debut]) => s.includes(debut))?.[1];
+  return { html: versHtml(s), id };
+});
+const [hero, ...suite] = blocs;
+---
+<section class:list={['hero', { court }]} id={hero.id}>
+  {fond && <div class="fond" style={`background-image:url('${fond}')`} aria-hidden="true"></div>}
+  <div class="inner"><div class="texte" set:html={hero.html} /></div>
+</section>
+{suite.map((b, i) => (
+  <section class:list={['section', i % 2 === 0 ? 'claire' : 'sombre']} id={b.id}>
+    <div class="inner"><div class="texte" set:html={b.html} /></div>
+  </section>
+))}

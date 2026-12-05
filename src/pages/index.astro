@@ -1,0 +1,18 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import Sections from '../components/Sections.astro';
+import Intro from '../components/Intro.astro';
+import { texte } from '../lib/textes.js';
+
+const md = texte('accueil');
+const titre = md.match(/^# (.+)$/m)?.[1] ?? '';
+const description = md.split('\n\n')[1] ?? '';
+// le paysage du fond d'écran de l'ordinateur devient le fond de l'accueil
+const paysage = fs.existsSync(path.join(process.cwd(), 'public', 'intro', 'paysage.jpg')) ? '/intro/paysage.jpg' : undefined;
+---
+<Base titre={`${titre} | Agence Web JeGO`} description={description}>
+  <Intro />
+  <Sections md={md} fond={paysage} />
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Sections from '../components/Sections.astro';
+import { texte } from '../lib/textes.js';
+
+const md = texte('a-propos');
+const titre = md.match(/^# (.+)$/m)?.[1] ?? '';
+const description = md.split('\n\n')[1] ?? '';
+---
+<Base titre={`${titre} | Agence Web JeGO`} description={description}>
+  <Sections md={md} court ids={{ '## Jeff Bond': 'jeff-bond', '## Marc Bretzner': 'marc-bretzner' }} />
+</Base>

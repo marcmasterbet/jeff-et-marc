@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { texte, sections, versHtml } from '../lib/textes.js';
+
+const md = texte('services');
+const titre = md.match(/^# (.+)$/m)?.[1] ?? '';
+const description = md.split('\n\n')[1] ?? '';
+const blocs = sections(md);
+
+// Les 3 formules : la section « Trois types… » commence par son titre puis la 1re offre,
+// les deux suivantes commencent directement par « ### ». On les réunit en cartes.
+const iOffres = blocs.findIndex((b) => b.startsWith('## Trois types'));
+const debutOffre = blocs[iOffres].indexOf('### ');
+const introOffres = blocs[iOffres].slice(0, debutOffre).trim();
+const offres = [blocs[iOffres].slice(debutOffre).trim()];
+let j = iOffres + 1;
+while (j < blocs.length && blocs[j].startsWith('### ')) offres.push(blocs[j++]);
+
+type Bloc = { type: 'texte' | 'offres' | 'faq' | 'large'; html?: string; id?: string; intro?: string; cartes?: string[]; questions?: { q: string; r: string }[]; cta?: string };
+const liste: Bloc[] = [];
+blocs.forEach((b, i) => {
+  if (i === iOffres) { liste.push({ type: 'offres', id: 'offres', intro: versHtml(introOffres), cartes: offres.map(versHtml) }); return; }
+  if (i > iOffres && i < j) return;
+  if (b.startsWith('## Les réponses à vos questions')) {
+    // h3 = question, paragraphe(s) suivant(s) = réponse ; le bouton final est gardé à part
+    const [tete, ...qs] = b.split(/\n### /);
+    const dernier = qs[qs.length - 1];
+    const ctaMatch = dernier.match(/\n\n(\*\[[^\]]+\]\*)\s*$/);
+    if (ctaMatch) qs[qs.length - 1] = dernier.slice(0, ctaMatch.index);
+    liste.push({
+      type: 'faq', id: 'questions', html: versHtml(tete),
+      questions: qs.map((s) => { const [q, ...r] = s.split('\n'); return { q: q.trim(), r: versHtml(r.join('\n').trim()) }; }),
+      cta: ctaMatch ? versHtml(ctaMatch[1]) : undefined,
+    });
+    return;
+  }
+  const large = b.startsWith('## Comparez');
+  liste.push({ type: large ? 'large' : 'texte', html: versHtml(b), id: large ? 'comparatif' : undefined });
+});
+const [hero, ...suite] = liste;
+// le titre des questions est un texte brut : on ne garde que les entités HTML nécessaires
+const echappe = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+---
+<Base titre={`${titre} | Agence Web JeGO`} description={description}>
+  <section class="hero court">
+    <div class="inner"><div class="texte" set:html={hero.html} /></div>
+  </section>
+  {suite.map((b, i) => {
+    const ton = b.type === 'offres' ? 'sombre' : i % 2 === 0 ? 'sombre alt' : 'claire';
+    if (b.type === 'offres') return (
+      <section class="section sombre" id={b.id}>
+        <div class="inner">
+          <div class="texte" set:html={b.intro} />
+          <div class="offres">{b.cartes!.map((c) => <article class="offre" set:html={c} />)}</div>
+        </div>
+      </section>
+    );
+    if (b.type === 'faq') return (
+      <section class="section claire" id={b.id}>
+        <div class="inner">
+          <div class="texte" set:html={b.html} />
+          <div class="faq">
+            {b.questions!.map((q) => (
+              <details>
+                <summary set:html={echappe(q.q)} />
+                <div class="reponse texte" set:html={q.r} />
+              </details>
+            ))}
+          </div>
+          {b.cta && <div class="texte" set:html={b.cta} />}
+        </div>
+      </section>
+    );
+    return (
+      <section class:list={['section', b.type === 'large' ? 'claire section-large' : ton]} id={b.id}>
+        <div class="inner"><div class="texte" set:html={b.html} /></div>
+      </section>
+    );
+  })}
+</Base>
