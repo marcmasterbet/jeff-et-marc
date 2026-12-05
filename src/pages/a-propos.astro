@@ -8,5 +8,5 @@ const titre = md.match(/^# (.+)$/m)?.[1] ?? '';
 const description = md.split('\n\n')[1] ?? '';
 ---
 <Base titre={`${titre} | Agence Web JeGO`} description={description}>
-  <Sections md={md} court ids={{ '## Jeff Bond': 'jeff-bond', '## Marc Bretzner': 'marc-bretzner' }} photos={{ 'jeff-bond': { src: '/equipe/jeff.png', nom: 'Jeff Bond' }, 'marc-bretzner': { src: '/equipe/marc.png', nom: 'Marc Bretzner' } }} />
+  <Sections md={md} court ids={{ '## Jeff Bond': 'jeff-bond', '## Marc Bretzner': 'marc-bretzner' }} />
 </Base>

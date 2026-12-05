@@ -35,7 +35,7 @@ const actif = (href: string) => {
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
     <header class="entete" id="entete" transition:persist>
       <div class="entete-inner">
-        <a class="logo" href="/" aria-label="Accueil"><img src="/logo.png" alt="" width="62" height="48" /></a>
+        <a class="logo" href="/" aria-label="Accueil"><img class="tete" src="/equipe/jeff.png" alt="" width="44" height="44" /><img src="/logo.png" alt="" width="62" height="48" /><img class="tete" src="/equipe/marc.png" alt="" width="44" height="44" /></a>
         <nav class="nav" id="nav" aria-label="Navigation principale">
           {pages.map((p) => <a href={p.href} aria-current={actif(p.href) ? 'page' : undefined}>{p.label}</a>)}
         </nav>
