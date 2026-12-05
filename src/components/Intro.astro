@@ -14,13 +14,15 @@ import path from 'node:path';
 
 const dossier = path.join(process.cwd(), 'public', 'intro');
 const existe = (f: string) => fs.existsSync(path.join(dossier, f));
-const pret = existe('ferme.jpg') && existe('ouverture.mp4') && existe('plongee.mp4');
+const pret = existe('ferme.jpg') && existe('ouverture.mp4') && existe('ouvert.jpg');
+const videoPlongee = existe('plongee.mp4'); // facultative : sinon, zoom dans l'écran sur l'image HD
 ---
 {pret && (
   <div id="intro" class="intro" data-etape="ferme">
     <img class="intro-media intro-ferme" src="/intro/ferme.jpg" alt="" fetchpriority="high" />
-    <video class="intro-media intro-v1" src="/intro/ouverture.mp4" muted playsinline preload="auto"></video>
-    <video class="intro-media intro-v2" src="/intro/plongee.mp4" muted playsinline preload="auto"></video>
+    <video class="intro-media intro-v1" muted playsinline preload="auto" poster="/intro/ferme.jpg"><source src="/intro/ouverture.webm" type="video/webm" /><source src="/intro/ouverture.mp4" type="video/mp4" /></video>
+    <img class="intro-media intro-ouvert" src="/intro/ouvert.jpg" alt="" />
+    {videoPlongee && <video class="intro-media intro-v2" src="/intro/plongee.mp4" muted playsinline preload="auto"></video>}
     <div class="intro-signe" aria-hidden="true">
       <svg width="26" height="40" viewBox="0 0 26 40" fill="none"><rect x="1" y="1" width="24" height="38" rx="12" stroke="currentColor" stroke-width="1.5"></rect><rect class="molette" x="11.5" y="8" width="3" height="8" rx="1.5" fill="currentColor"></rect></svg>
     </div>
@@ -35,15 +37,20 @@ const pret = existe('ferme.jpg') && existe('ouverture.mp4') && existe('plongee.m
   .intro-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s linear; }
   .intro[data-etape='ferme'] .intro-ferme,
   .intro[data-etape='ouverture'] .intro-v1,
-  .intro[data-etape='ouvert'] .intro-v1,
+  .intro[data-etape='ouvert'] .intro-ouvert,
+  .intro[data-etape='zoom'] .intro-ouvert,
   .intro[data-etape='plongee'] .intro-v2,
   .intro[data-etape='fin'] .intro-v2 { opacity: 1; }
   .intro-signe { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); color: rgba(242, 240, 235, 0.85); transition: opacity 0.6s; }
   .intro-signe .molette { animation: molette 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
   @keyframes molette { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(12px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
-  .intro[data-etape='ouverture'] .intro-signe, .intro[data-etape='plongee'] .intro-signe, .intro[data-etape='fin'] .intro-signe { opacity: 0; }
+  .intro[data-etape='ouverture'] .intro-signe, .intro[data-etape='zoom'] .intro-signe, .intro[data-etape='plongee'] .intro-signe, .intro[data-etape='fin'] .intro-signe { opacity: 0; }
   .intro-passer { position: absolute; right: 24px; bottom: 28px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(242, 240, 235, 0.35); background: rgba(12, 12, 13, 0.35); color: #f2f0eb; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(6px); }
   .intro-passer:hover { border-color: #f2f0eb; }
+  /* plongée : la caméra avance vers le centre de l'écran de l'ordinateur */
+  .intro-ouvert { transform-origin: 50% 45%; transition: opacity 0.25s linear, transform 1.9s cubic-bezier(0.65, 0, 0.35, 1), filter 1.9s; }
+  .intro[data-etape='zoom'] .intro-ouvert { transform: scale(2.6); }
+  .intro[data-etape='zoom'] { background: transparent; }
   .intro.partie { opacity: 0; pointer-events: none; }
   html.intro-active, html.intro-active body { overflow: hidden; }
 </style>
@@ -54,7 +61,7 @@ const pret = existe('ferme.jpg') && existe('ouverture.mp4') && existe('plongee.m
     if (!intro || intro.dataset.lancee) return;
     intro.dataset.lancee = '1';
     const v1 = intro.querySelector<HTMLVideoElement>('.intro-v1')!;
-    const v2 = intro.querySelector<HTMLVideoElement>('.intro-v2')!;
+    const v2 = intro.querySelector<HTMLVideoElement>('.intro-v2');
     const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let dejaVue = false;
     try { dejaVue = sessionStorage.getItem('intro-vue') === '1'; } catch {}
@@ -80,16 +87,19 @@ const pret = existe('ferme.jpg') && existe('ouverture.mp4') && existe('plongee.m
         v1.currentTime = 0;
         v1.play().catch(terminer);
       } else if (e === 'ouvert') {
-        etape('plongee');
-        v2.currentTime = 0;
-        v2.play().catch(terminer);
+        if (v2) { etape('plongee'); v2.currentTime = 0; v2.play().catch(terminer); }
+        else {
+          etape('zoom');
+          // vers la fin du zoom, l'écran (le coucher de soleil) se fond dans le fond de l'accueil
+          setTimeout(terminer, 1350);
+        }
       }
       // pendant une vidéo, on ignore les gestes pour ne rien sauter
     };
     v1.addEventListener('ended', () => etape('ouvert'));
-    v2.addEventListener('ended', () => { etape('fin'); terminer(); });
+    v2?.addEventListener('ended', () => { etape('fin'); terminer(); });
     v1.addEventListener('error', terminer);
-    v2.addEventListener('error', terminer);
+    v2?.addEventListener('error', terminer);
 
     // déclencheurs : scroll, glisser sur téléphone, clic gauche, clic droit, clavier
     let dernier = 0;
