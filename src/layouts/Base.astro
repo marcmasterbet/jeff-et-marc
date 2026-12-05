@@ -28,7 +28,7 @@ const actif = (href: string) => {
     {description && <meta name="description" content={description} />}
     <meta name="theme-color" content="#121315" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <ClientRouter />
+    {!import.meta.env.PUBLIC_APERCU && <ClientRouter />}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
@@ -101,6 +101,7 @@ const actif = (href: string) => {
         });
       }
       document.addEventListener('astro:page-load', init);
+      if (!document.querySelector('meta[name="astro-view-transitions-enabled"]')) init();
     </script>
   </body>
 </html>

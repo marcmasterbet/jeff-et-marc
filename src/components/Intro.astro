@@ -75,7 +75,7 @@ const videoPlongee = existe('plongee.mp4'); // facultative : sinon, zoom dans l'
       setTimeout(() => intro.remove(), 1200);
       retirer();
     };
-    if (reduit || dejaVue || location.pathname !== '/') { intro.remove(); return; }
+    if (reduit || dejaVue || !document.querySelector('.hero')) { intro.remove(); return; }
 
     document.documentElement.classList.add('intro-active');
     const etape = (e: string) => (intro.dataset.etape = e);
@@ -124,4 +124,5 @@ const videoPlongee = existe('plongee.mp4'); // facultative : sinon, zoom dans l'
     function retirer() { window.removeEventListener('keydown', clavier); }
   }
   document.addEventListener('astro:page-load', lancerIntro);
+  if (!document.querySelector('meta[name="astro-view-transitions-enabled"]')) lancerIntro();
 </script>
