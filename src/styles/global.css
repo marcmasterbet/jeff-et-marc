@@ -214,7 +214,7 @@ td:not(:first-child), th:not(:first-child) { text-align: center; }
 }
 
 /* ---------- Portraits (À propos) ---------- */
-.avec-photo { display: flex; gap: clamp(32px, 6vw, 90px); align-items: flex-start; }
-.portrait { width: 160px; height: 160px; border-radius: 50%; flex: none; object-fit: cover; box-shadow: 0 0 0 1px var(--ligne-claire), 0 20px 50px rgba(0,0,0,0.25); margin-top: 8px; }
-.sombre .portrait { box-shadow: 0 0 0 1px var(--ligne-sombre), 0 20px 50px rgba(0,0,0,0.4); }
-@media (max-width: 760px) { .avec-photo { flex-direction: column; } .portrait { width: 120px; height: 120px; } }
+.avec-photo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 110px); align-items: start; }
+.portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; position: sticky; top: 120px; filter: saturate(0.92) contrast(1.04); }
+.avec-photo .texte { max-width: 640px; }
+@media (max-width: 860px) { .avec-photo { grid-template-columns: 1fr; } .portrait { position: static; max-width: 420px; } }

@@ -19,7 +19,7 @@ const [hero, ...suite] = blocs;
 {suite.map((b, i) => (
   <section class:list={['section', i % 2 === 0 ? 'claire' : 'sombre']} id={b.id}>
     <div class:list={['inner', { 'avec-photo': b.id && photos[b.id] }]}>
-      {b.id && photos[b.id] && <img class="portrait" src={photos[b.id].src} alt={photos[b.id].nom} width="160" height="160" loading="lazy" />}
+      {b.id && photos[b.id] && <img class="portrait" src={photos[b.id].src} alt={photos[b.id].nom} width="800" height="1000" loading="lazy" />}
       <div class="texte" set:html={b.html} />
     </div>
   </section>
