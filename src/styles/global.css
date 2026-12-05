@@ -218,3 +218,125 @@ td:not(:first-child), th:not(:first-child) { text-align: center; }
 .portrait { width: 100%; max-width: 280px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; position: sticky; top: 120px; filter: saturate(0.92) contrast(1.04); }
 .avec-photo .texte { max-width: 640px; }
 @media (max-width: 860px) { .avec-photo { grid-template-columns: 1fr; } .portrait { position: static; max-width: 420px; } }
+
+/* =========================================================
+   DIRECTION « NOIR & OR » (exemple fourni par Marc, 05/12)
+   Noir profond, or pour les accents, cases bordées d'or
+   avec une lueur douce, encarts pleins dorés, petites
+   capitales espacées, coches dorées dans les listes.
+   ========================================================= */
+:root {
+  --or: #d6a94a;
+  --or-clair: #f2d58a;
+  --or-fonce: #a87a26;
+  --degrade-or: linear-gradient(100deg, #b8862e 0%, #f2d58a 45%, #d6a94a 70%, #a87a26 100%);
+  --noir-900: #070605;
+  --noir-800: #0d0b08;
+  --noir-700: #15120d;
+  --creme: #f4ead6;
+  --creme-doux: #c9bda6;
+  --rouge: var(--or);
+  --rouge-clair: var(--or-clair);
+  --ligne-or: rgba(214, 169, 74, 0.55);
+  --lueur-or: 0 0 0 1px rgba(214,169,74,0.08), 0 0 28px rgba(214,169,74,0.14), inset 0 0 22px rgba(214,169,74,0.05);
+}
+body { background: var(--noir-800); color: var(--creme); }
+::selection { background: var(--or); color: var(--noir-900); }
+
+/* En-tête */
+.entete.plein, .entete.ouvert { background: rgba(7,6,5,0.9); border-bottom-color: var(--ligne-or); }
+.nav a { color: var(--creme-doux); }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--or-clair); }
+.tel { border-color: var(--ligne-or); color: var(--or-clair); }
+.tel:hover { border-color: var(--or-clair); }
+.logo img.tete { box-shadow: 0 0 0 1.5px var(--or), 0 4px 14px rgba(0,0,0,0.5); }
+
+/* Toutes les sections en noir (alternance subtile) */
+.section.sombre, .section.claire { background: var(--noir-800); color: var(--creme); }
+.section.sombre.alt, .section.claire { background: var(--noir-700); }
+.hero { background: var(--noir-900); }
+.hero .fond::after { background: linear-gradient(180deg, rgba(7,6,5,0.72) 0%, rgba(7,6,5,0.55) 45%, rgba(7,6,5,0.94) 100%); }
+
+/* Les blocs de texte deviennent des cases bordées d'or */
+.section .texte { background: linear-gradient(180deg, rgba(21,18,13,0.9), rgba(13,11,8,0.9)); border: 1.5px solid var(--ligne-or); border-radius: 18px; padding: clamp(24px, 3.4vw, 40px); box-shadow: var(--lueur-or); max-width: 760px; }
+.section .reponse.texte, .section .faq .texte, .offre .texte { background: none; border: 0; box-shadow: none; padding: 0; }
+.avec-photo .texte { max-width: none; }
+
+/* Titres : crème, en capitales sobres, filet doré */
+h1, h2 { color: var(--creme); }
+.texte > h2 { text-transform: uppercase; letter-spacing: 0.01em; font-weight: 700; }
+.texte > h2::before { background: var(--degrade-or); width: 44px; height: 2px; }
+.texte > h3 { color: var(--or-clair); }
+.claire .texte p, .claire .texte li, .sombre .texte p, .sombre .texte li { color: var(--creme-doux); }
+.sombre .texte > p:first-of-type, .claire .texte > p:first-of-type { color: var(--creme); }
+.texte strong, .texte em { color: var(--or-clair); }
+
+/* Phrases d'accroche : encart plein doré */
+.texte .accroche, .sombre .texte .accroche, .claire .texte .accroche { background: var(--degrade-or); color: var(--noir-900); border: 0; border-radius: 12px; padding: 14px 18px; font-weight: 700; box-shadow: 0 0 26px rgba(214,169,74,0.28); }
+/* Intitulés : petites capitales espacées dorées */
+.intitule, .sombre .texte .intitule, .claire .texte .intitule, .offre .intitule { color: var(--or); letter-spacing: 0.22em; font-size: 0.72rem; }
+.repere { color: var(--or); letter-spacing: 0.24em; }
+.etape .num { color: var(--or); }
+.claire .texte .etape, .sombre .texte .etape { color: var(--creme); }
+
+/* Listes : coches dorées dans un rond */
+.texte ul, .offre ul { list-style: none; padding-left: 0; }
+.texte li, .offre li { position: relative; padding-left: 26px; }
+.texte li::before, .offre li::before { content: ''; position: absolute; left: 0; top: 0.32em; width: 15px; height: 15px; border: 1.3px solid var(--or); border-radius: 50%; background: radial-gradient(circle, transparent 55%, transparent 56%); }
+.texte li::after, .offre li::after { content: ''; position: absolute; left: 5px; top: calc(0.32em + 3.5px); width: 3.5px; height: 6.5px; border-right: 1.5px solid var(--or-clair); border-bottom: 1.5px solid var(--or-clair); transform: rotate(45deg); }
+
+/* Boutons : pilule dorée */
+.btn, .sombre .btn, .claire .btn, .hero .btn { background: var(--degrade-or); color: var(--noir-900); box-shadow: 0 0 22px rgba(214,169,74,0.3); }
+.btn .fleche, .claire .btn .fleche { color: var(--noir-900); }
+.btn:hover, .sombre .btn:hover, .claire .btn:hover, .hero .btn:hover { background: var(--or-clair); color: var(--noir-900); }
+.sombre .btn:hover .fleche, .claire .btn:hover .fleche, .hero .btn:hover .fleche { color: var(--noir-900); }
+
+/* Offres : cases dorées, la formule du milieu mise en avant */
+.offre { background: linear-gradient(180deg, var(--noir-700), var(--noir-800)); border: 1.5px solid var(--ligne-or); border-radius: 18px; box-shadow: var(--lueur-or); }
+.offre:hover { border-color: var(--or-clair); }
+.offre:nth-child(2) { border-color: var(--or-clair); box-shadow: 0 0 38px rgba(214,169,74,0.25); }
+.offre h3 { color: var(--or-clair); letter-spacing: 0.18em; }
+.offre h3::after { background: var(--degrade-or); }
+.offre p, .offre li { color: var(--creme-doux); }
+.offre .accroche { background: none; box-shadow: none; padding: 0; color: var(--creme); font-weight: 600; }
+.offre em { color: var(--or-clair); }
+
+/* Tableau comparatif */
+.table-wrap { border: 1.5px solid var(--ligne-or); box-shadow: var(--lueur-or); }
+th { background: rgba(214,169,74,0.12); color: var(--or-clair); }
+th, td { border-bottom: 1px solid rgba(214,169,74,0.18); }
+.claire table td { color: var(--creme-doux); }
+.claire table em { color: var(--or-clair); }
+
+/* FAQ */
+.faq { border-top-color: var(--ligne-or); }
+.faq details { border-bottom-color: rgba(214,169,74,0.25); }
+.faq summary { color: var(--creme); }
+.faq summary::after { border-color: var(--or); }
+.faq .reponse { color: var(--creme-doux); }
+.faq .reponse p { color: var(--creme-doux); }
+
+/* Blog */
+.liste-articles { background: transparent; border: 0; gap: 16px; }
+.carte-article { background: linear-gradient(180deg, var(--noir-700), var(--noir-800)); border: 1.5px solid var(--ligne-or); border-radius: 16px; color: var(--creme); box-shadow: var(--lueur-or); }
+.carte-article:hover { background: var(--noir-700); border-color: var(--or-clair); }
+.carte-article p { color: var(--creme-doux); }
+.carte-article .suite { color: var(--or); }
+.voisins a { border-color: var(--ligne-or); color: var(--creme); }
+.voisins a:hover { border-color: var(--or-clair); }
+.voisins .sens { color: var(--or); }
+
+/* Contact */
+.formulaire { background: linear-gradient(180deg, var(--noir-700), var(--noir-800)); border: 1.5px solid var(--ligne-or); border-radius: 18px; padding: 28px; box-shadow: var(--lueur-or); }
+.champ label { color: var(--or-clair); letter-spacing: 0.04em; }
+.champ input { background: var(--noir-900); border-color: rgba(214,169,74,0.35); color: var(--creme); }
+.champ input:focus { border-color: var(--or-clair); }
+
+/* Portraits */
+.portrait { border: 1.5px solid var(--ligne-or); box-shadow: var(--lueur-or); }
+
+/* Pied de page */
+.pied { background: var(--noir-900); border-top-color: var(--ligne-or); color: var(--creme-doux); }
+.pied .coord .nom { color: var(--or-clair); }
+.pied a:hover { color: var(--or-clair); }
+:focus-visible { outline-color: var(--or-clair); }
