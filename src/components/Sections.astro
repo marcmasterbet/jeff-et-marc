@@ -4,8 +4,8 @@
 // alternent anthracite et blanc minéral.
 import { sections, versHtml } from '../lib/textes.js';
 
-interface Props { md: string; fond?: string; ids?: Record<string, string>; court?: boolean; }
-const { md, fond, ids = {}, court = false } = Astro.props;
+interface Props { md: string; fond?: string; ids?: Record<string, string>; court?: boolean; photos?: Record<string, { src: string; nom: string }>; }
+const { md, fond, ids = {}, court = false, photos = {} } = Astro.props;
 const blocs = sections(md).map((s) => {
   const id = Object.entries(ids).find(([debut]) => s.includes(debut))?.[1];
   return { html: versHtml(s), id };
@@ -18,6 +18,9 @@ const [hero, ...suite] = blocs;
 </section>
 {suite.map((b, i) => (
   <section class:list={['section', i % 2 === 0 ? 'claire' : 'sombre']} id={b.id}>
-    <div class="inner"><div class="texte" set:html={b.html} /></div>
+    <div class:list={['inner', { 'avec-photo': b.id && photos[b.id] }]}>
+      {b.id && photos[b.id] && <img class="portrait" src={photos[b.id].src} alt={photos[b.id].nom} width="160" height="160" loading="lazy" />}
+      <div class="texte" set:html={b.html} />
+    </div>
   </section>
 ))}

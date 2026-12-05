@@ -210,3 +210,9 @@ td:not(:first-child), th:not(:first-child) { text-align: center; }
   .js .apparait { opacity: 1; transform: none; transition: none; }
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ---------- Portraits (À propos) ---------- */
+.avec-photo { display: flex; gap: clamp(32px, 6vw, 90px); align-items: flex-start; }
+.portrait { width: 160px; height: 160px; border-radius: 50%; flex: none; object-fit: cover; box-shadow: 0 0 0 1px var(--ligne-claire), 0 20px 50px rgba(0,0,0,0.25); margin-top: 8px; }
+.sombre .portrait { box-shadow: 0 0 0 1px var(--ligne-sombre), 0 20px 50px rgba(0,0,0,0.4); }
+@media (max-width: 760px) { .avec-photo { flex-direction: column; } .portrait { width: 120px; height: 120px; } }
