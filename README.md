@@ -38,3 +38,6 @@ npm run build   # site final dans dist/
 ## Reste à faire
 - Envoi du formulaire de contact (service d'e-mails à choisir).
 - Phrase sur les données personnelles (RGPD) et mentions légales : textes à fournir par Jeff.
+
+## Crédits photo
+- `public/intro/paysage.jpg` : photo de marsumilae sur Unsplash (licence Unsplash).
