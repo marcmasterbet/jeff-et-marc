@@ -340,3 +340,15 @@ th, td { border-bottom: 1px solid rgba(214,169,74,0.18); }
 .pied .coord .nom { color: var(--or-clair); }
 .pied a:hover { color: var(--or-clair); }
 :focus-visible { outline-color: var(--or-clair); }
+
+/* ---- Fond 100 % noir partout, sans alternance ---- */
+:root { --noir-900: #000; --noir-800: #000; --noir-700: #0b0b0b; }
+html, body, .hero, .section, .section.sombre, .section.claire, .section.sombre.alt, .pied, .entete.plein, .entete.ouvert, .intro { background-color: #000; }
+.entete.plein, .entete.ouvert { background: rgba(0,0,0,0.92); }
+.section + .section { border-top: 0; }
+.section .texte, .offre, .carte-article, .formulaire { background: #0b0b0b; }
+
+/* ---- À propos : portrait et texte réunis dans une même case dorée ---- */
+.avec-photo { background: #0b0b0b; border: 1.5px solid var(--ligne-or); border-radius: 20px; box-shadow: var(--lueur-or); padding: clamp(22px, 3vw, 36px); align-items: start; }
+.avec-photo .texte { background: none; border: 0; box-shadow: none; padding: 0; }
+.portrait { border: 1.5px solid var(--or); border-radius: 14px; box-shadow: 0 0 24px rgba(214,169,74,0.22); max-width: 300px; position: static; }
