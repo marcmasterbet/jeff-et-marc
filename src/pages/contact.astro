@@ -7,7 +7,7 @@ import { Marked } from 'marked';
 const md = texte('contact');
 const titre = insecables(md.match(/^# (.+)$/m)![1]);
 const intro = md.split('\n\n')[1];
-const introHtml = new Marked({ gfm: true }).parse(insecables(intro)) as string;
+const introHtml = intro.split('\\\n').map((l) => new Marked({ gfm: true }).parse(insecables(l)) as string).join('');
 const champs = [...md.matchAll(/^\*([^*\n]+ :)\*$/gm)].map((m) => m[1]);
 const bouton = md.match(/^\*\[([^\]]+)\]\*$/m)![1];
 const types: Record<string, { type: string; name: string; auto: string }> = {
@@ -22,7 +22,7 @@ const types: Record<string, { type: string; name: string; auto: string }> = {
     <div class="inner">
       <div class="texte">
         <h1>{titre}</h1>
-        <Fragment set:html={introHtml} />
+        <div class="contact-intro"><Fragment set:html={introHtml} /></div>
       </div>
       <!-- Envoi : fonction Vercel /api/contact (Resend → contact@seokraft.fr) -->
       <form class="formulaire" id="formulaire-contact" method="post" action="/api/contact">
