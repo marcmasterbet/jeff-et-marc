@@ -1012,3 +1012,9 @@ button.revoir-intro:hover { color: #000; border-color: var(--or); }
 .pied-legal-liens { display: flex; flex-wrap: wrap; gap: 6px 24px; opacity: .7; }
 .pied-legal nav { font-size: .9rem; margin-right: -14px; }
 @media (max-width: 700px) { .pied-legal { flex-direction: column-reverse; align-items: flex-start; } .pied-legal nav { margin-left: -14px; } }
+/* formulaire de contact : piège à robots invisible et message de retour */
+.formulaire .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.formulaire { position: relative; }
+.form-retour { grid-column: 1 / -1; margin: 4px 0 0; min-height: 1.4em; text-align: center; font-size: .95rem; color: var(--creme-doux); }
+.form-retour.ok { color: var(--or-clair); }
+.form-retour.erreur { color: #f0a08a; }
