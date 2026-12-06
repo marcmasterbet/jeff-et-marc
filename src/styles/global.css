@@ -1027,3 +1027,17 @@ button.revoir-intro:hover { color: #000; border-color: var(--or); }
 /* Contact : une ligne d'intro par paragraphe, aérée */
 .contact-intro p { margin: 0 0 1em; }
 .contact-intro p:last-child { margin-bottom: 0; }
+
+/* === Fluidité sur téléphone (Android) ===
+   1. L'écran « landing » défile avec transform (calculé par la carte graphique)
+      au lieu d'object-position, qui redessinait l'image à chaque image. Même rendu. */
+.ecran-zone.defile { container-type: size; }
+.ecran-zone.defile img { inset: 0 auto auto 0; height: auto; object-fit: initial; animation-name: defil-page-gpu; will-change: transform; }
+@keyframes defil-page-gpu { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
+/* 2. Sur téléphone et tablette : pas de grain animé plein écran, pas de flou derrière le menu
+      (fond noir uni à la place), reflet doré du grand titre figé. */
+@media (max-width: 1024px), (hover: none) {
+  .grain { display: none !important; }
+  .entete.plein { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(0,0,0,0.94) !important; }
+  .hero h1 { animation: none !important; background-position: 100% 0; }
+}
