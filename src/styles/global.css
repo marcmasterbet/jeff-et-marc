@@ -1044,3 +1044,5 @@ button.revoir-intro:hover { color: #000; border-color: var(--or); }
 
 /* Typo Instrument Serif : un peu plus d'espace entre les lettres (option A validée par Jeff, 0,02em) */
 h1, h2, .texte > h2, .accroche, .accroche a, .bandeau span, .diapo-titre .sous, .pers-tete .sous { letter-spacing: 0.02em !important; }
+/* Services : les 3 phrases en italique sous chaque offre, un peu plus espacées (0,04em) */
+.offre-haut .accroche { letter-spacing: 0.04em !important; }
