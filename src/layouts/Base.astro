@@ -101,13 +101,15 @@ const linkedin = { jeff: 'https://www.linkedin.com/company/agence-web-jego/', ma
           <span class="nom">Agence Web JeGO — Ustaritz, Pays Basque</span>
           <a href="tel:+33682103487">06 82 10 34 87</a>
         </div>
+      </div>
+      <div class="pied-legal">
+        <span class="pied-legal-liens">
+          <a href="/mentions-legales/">Mentions légales</a>
+          <a href="/confidentialite/">Politique de confidentialité</a>
+        </span>
         <nav aria-label="Pied de page">
           {pages.map((p) => <a href={p.href}>{p.label}</a>)}
         </nav>
-      </div>
-      <div class="pied-legal">
-        <a href="/mentions-legales/">Mentions légales</a>
-        <a href="/confidentialite/">Politique de confidentialité</a>
       </div>
     </footer>
 
