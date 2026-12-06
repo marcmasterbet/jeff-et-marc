@@ -1049,3 +1049,8 @@ h1, h2, .texte > h2, .accroche, .accroche a, .bandeau span, .diapo-titre .sous, 
 /* Italique Instrument Serif en blanc (Services : « Que vous choisissiez… », « Pourquoi payer… ») */
 .texte p.accroche.accroche-blanche { color: #fff !important; }
 @media (min-width: 901px) { html body .texte p.accroche.accroche-blanche, html body #formules .texte p.accroche.accroche-blanche { font-size: 1.15rem !important; } }
+/* Bouton téléphone de l'en-tête : icône combiné devant le numéro */
+@media (min-width: 921px) { .tel { display: inline-flex; align-items: center; gap: 8px; } }
+.tel-icone { flex: none; }
+.pied-tel { display: inline-flex; align-items: center; gap: 9px; }
+.pied-tel:hover { color: var(--or-clair); }
