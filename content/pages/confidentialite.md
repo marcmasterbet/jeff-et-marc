@@ -45,6 +45,7 @@ La mesure d’audience via Google Analytics repose sur le consentement de l’ut
 Les données sont accessibles à JEGO, et plus précisément au membre de l’équipe commerciale chargé de la demande, ainsi qu’aux prestataires techniques strictement nécessaires au fonctionnement du site, du formulaire et des services utilisés pour traiter les demandes :
 
 - Vercel Inc. (États-Unis) : hébergement du site ;
+- Resend (États-Unis) : envoi des messages du formulaire de contact ;
 - Google Ireland Limited / Google LLC : mesure d’audience, uniquement avec le consentement de l’utilisateur.
 
 Les données personnelles ne sont ni vendues ni cédées à des tiers à des fins commerciales.
