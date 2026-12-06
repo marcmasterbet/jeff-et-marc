@@ -1,4 +1,4 @@
-# Votre site internet au Pays Basque, sans sacrifier votre trésorerie.
+# Votre site internet au Pays Basque, sans sacrifier votre trésorerie
 
 Artisans, commerçants, indépendants et dirigeants de TPE et PME : développez votre visibilité sans débourser plusieurs milliers d'euros d'un seul coup.
 
