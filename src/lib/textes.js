@@ -63,6 +63,8 @@ export function versHtml(md) {
   html = html.replace(/<p><em>([^<]+[ \u00A0]:)<\/em><\/p>/g, '<p class="intitule">$1</p>');
   // autre phrase en italique seule = phrase d'accroche
   html = html.replace(/<p><em>((?:[^<]|<br>\n?)+)<\/em><\/p>/g, '<p class="accroche">$1</p>');
+  // phrases à mettre en italique blanc (demande de Jeff), texte inchangé
+  html = html.replace(/<p>((?:Que[ \u00A0]vous[ \u00A0]choisissiez[ \u00A0]une[ \u00A0]landing|Pourquoi[ \u00A0]payer[ \u00A0]indéfiniment)[\s\S]*?)<\/p>/g, '<p class="accroche accroche-blanche">$1</p>');
   // tableaux : défilement horizontal sur téléphone
   html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
   return html;
