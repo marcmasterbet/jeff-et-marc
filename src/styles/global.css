@@ -1023,3 +1023,7 @@ button.revoir-intro:hover { color: #000; border-color: var(--or); }
 .legal .legal-inner { max-width: 820px; margin-left: auto; margin-right: auto; text-align: center; }
 .legal-corps ul { list-style-position: inside; padding-left: 0; }
 .legal-corps th, .legal-corps td { text-align: left; }
+
+/* Contact : une ligne d'intro par paragraphe, aérée */
+.contact-intro p { margin: 0 0 1em; }
+.contact-intro p:last-child { margin-bottom: 0; }
