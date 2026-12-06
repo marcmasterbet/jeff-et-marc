@@ -1002,3 +1002,13 @@ button.revoir-intro:hover { color: #000; border-color: var(--or); }
 /* fond de l'accueil : image allégée sur téléphone */
 .hero .fond { background-image: var(--fond-m); }
 @media (min-width: 1100px) { .hero .fond { background-image: var(--fond); } }
+/* FAQ : la dernière question seule est centrée ; bouton centré en dessous */
+@media (min-width: 801px) { .faq > details:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); } }
+#questions .faq + .texte { text-align: center; margin-top: 44px; }
+#questions .faq + .texte .cta { display: flex; justify-content: center; }
+#questions .faq + .texte { max-width: none !important; width: 100%; margin-left: 0; margin-right: 0; }
+/* bas de page : le menu tout en bas, sur la dernière ligne avec les liens légaux */
+.pied-legal { justify-content: space-between; align-items: center; opacity: 1 !important; }
+.pied-legal-liens { display: flex; flex-wrap: wrap; gap: 6px 24px; opacity: .7; }
+.pied-legal nav { font-size: .9rem; margin-right: -14px; }
+@media (max-width: 700px) { .pied-legal { flex-direction: column-reverse; align-items: flex-start; } .pied-legal nav { margin-left: -14px; } }
