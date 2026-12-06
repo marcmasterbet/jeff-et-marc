@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Visuel from '../components/Visuel.astro';
 import { texte, sections, versHtml } from '../lib/textes.js';
 
 const md = texte('services');
@@ -16,10 +17,10 @@ const offres = [blocs[iOffres].slice(debutOffre).trim()];
 let j = iOffres + 1;
 while (j < blocs.length && blocs[j].startsWith('### ')) offres.push(blocs[j++]);
 
-type Bloc = { type: 'texte' | 'offres' | 'faq' | 'large'; html?: string; id?: string; intro?: string; cartes?: string[]; questions?: { q: string; r: string }[]; cta?: string };
+type Bloc = { type: 'texte' | 'offres' | 'faq' | 'large'; html?: string; id?: string; intro?: string; cartes?: { haut: string; bas: string; pied: string }[]; questions?: { q: string; r: string }[]; cta?: string };
 const liste: Bloc[] = [];
 blocs.forEach((b, i) => {
-  if (i === iOffres) { liste.push({ type: 'offres', id: 'offres', intro: versHtml(introOffres), cartes: offres.map(versHtml) }); return; }
+  if (i === iOffres) { liste.push({ type: 'offres', id: 'offres', intro: versHtml(introOffres), cartes: offres.map((o) => { const k = o.search(/\n\n\*[^\n]*:\*/); if (k < 0) return { haut: versHtml(o), bas: '', pied: '' }; const reste = o.slice(k + 2); const k2 = reste.search(/\n\n\*[^\n]*:\*/); return { haut: versHtml(o.slice(0, k)), bas: versHtml(k2 < 0 ? reste : reste.slice(0, k2)), pied: k2 < 0 ? '' : versHtml(reste.slice(k2)) }; }) }); return; }
   if (i > iOffres && i < j) return;
   if (b.startsWith('## Les réponses à vos questions')) {
     // h3 = question, paragraphe(s) suivant(s) = réponse ; le bouton final est gardé à part
@@ -34,15 +35,24 @@ blocs.forEach((b, i) => {
     });
     return;
   }
-  const large = b.startsWith('## Comparez');
-  liste.push({ type: large ? 'large' : 'texte', html: versHtml(b), id: large ? 'comparatif' : undefined });
+  // Section comparatif retirée de la page à la demande de Marc (le texte reste dans services.md).
+  if (b.startsWith('## Comparez')) return;
+  // Section « Votre prochain client… » retirée à la demande de Marc (le texte reste dans services.md).
+  if (b.startsWith('## Votre prochain client')) return;
+  // Section « Bien plus qu'un site internet » retirée à la demande de Marc (le texte reste dans services.md).
+  if (b.startsWith('## Bien plus qu')) return;
+  if (b.startsWith('## Trois formules')) { liste.push({ type: 'large', html: versHtml(b), id: 'formules' }); return; }
+  const large = false;
+  liste.push({ type: large ? 'large' : 'texte', html: large ? versHtml(b).replace(/<td([^>]*)>\s*(✓|✔|✅)\s*<\/td>/g, '<td$1 class="oui"><span>$2</span></td>').replace(/<td([^>]*)>\s*(—|–|-|✗|✕)\s*<\/td>/g, '<td$1 class="non">$2</td>') : versHtml(b), id: large ? 'comparatif' : undefined });
 });
 const [hero, ...suite] = liste;
 // le titre des questions est un texte brut : on ne garde que les entités HTML nécessaires
+const visuelsTexte = ['photo:chaine', 'etapes', 'contact', 'croissance'];
+let nv = 0;
 const echappe = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 ---
 <Base titre={`${titre} | Agence Web JeGO`} description={description}>
-  <section class="hero court">
+  <section class="hero court hero-services">
     <div class="inner"><div class="texte" set:html={hero.html} /></div>
   </section>
   {suite.map((b, i) => {
@@ -51,7 +61,19 @@ const echappe = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
       <section class="section sombre" id={b.id}>
         <div class="inner">
           <div class="texte" set:html={b.intro} />
-          <div class="offres">{b.cartes!.map((c) => <article class="offre" set:html={c} />)}</div>
+          <div class="offres-h">{b.cartes!.map((c, i) => {
+            const v = ['landing', 'vitrine', 'ecommerce'][i] ?? 'landing';
+            return (
+              <article class="offre-h">
+                <div class="offre-haut texte" set:html={c.haut} />
+                <div class="offre-visuel" aria-hidden="true">
+                  <div class="ordi"><div class="ordi-ecran"><div class="nav-bar"><i></i><i></i><i></i><span>{v === 'landing' ? 'jeffbond.fr' : v === 'vitrine' ? 'seokraft.fr' : 'fannyptitescrea.com'}</span></div><div class={`ecran-zone ${v === 'landing' ? 'defile' : 'sequence'}`}>{v === 'landing' ? <img src="/services/landing-ordi.webp" alt="Exemple de landing page : le site jeffbond.fr" width="1280" height="4668" loading="lazy" /> : (v === 'vitrine' ? [0,1,2,4].map((i, k) => <img src={`/services/vitrine-${i}.webp`} alt={k === 0 ? "Exemple de site vitrine : le site seokraft.fr" : ""} width="1280" height="800" loading="lazy" style={`--i:${k};--n:4`} />) : <img class="fixe" src="/services/ecommerce-fanny.webp" alt="Exemple de site e-commerce : la boutique fannyptitescrea.com" width="1400" height="875" loading="lazy" />)}</div></div><div class="ordi-base"></div></div>
+                </div>
+                {/* « Votre formule comprend » retiré à la demande de Marc : les prix prennent sa place à côté de l'écran */}
+                <div class="offre-txt offre-prix texte" set:html={c.pied || c.bas} />
+              </article>
+            );
+          })}</div>
         </div>
       </section>
     );
@@ -73,7 +95,31 @@ const echappe = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     );
     return (
       <section class:list={['section', b.type === 'large' ? 'claire section-large' : ton]} id={b.id}>
-        <div class="inner"><div class="texte" set:html={b.html} /></div>
+        {b.type === 'large'
+          ? <div class="inner"><div class="texte" set:html={b.html} />{b.id === 'formules' && <img class="formules-img" src="/visuels/tout-compris.webp" alt="" loading="lazy" width="900" height="900" />}</div>
+          : b.html!.includes('class="etape"')
+            ? (() => {
+                const [tete, ...parts] = b.html!.split('<p class="etape">');
+                const cartes = parts.map((x) => { const k = x.indexOf('</p>', x.indexOf('</p>') + 4) + 4; return { c: '<p class="etape">' + x.slice(0, k), reste: x.slice(k) }; });
+                return (<div class="inner">
+                  <div class="texte cartes-tete" set:html={tete} />
+                  <div class="etapes-grille">{cartes.map((e) => <article class="etape-carte texte" set:html={e.c} />)}</div>
+                  <div class="texte cartes-pied" set:html={cartes[cartes.length - 1].reste} />
+                </div>);
+              })()
+          : (b.html!.split('<h3').length > 2
+            ? (() => {
+                const [tete, ...parts] = b.html!.split('<h3');
+                const fin = parts[parts.length - 1]; const k = fin.indexOf('<p class="cta"');
+                const cta = k > -1 ? fin.slice(k) : ''; if (k > -1) parts[parts.length - 1] = fin.slice(0, k);
+                const icones = ['code', 'plume', 'recherche'];
+                return (<div class="inner">
+                  <div class="texte cartes-tete" set:html={tete} />
+                  <div class="cartes3">{parts.map((c, n) => <article class="carte3"><Visuel type={icones[n % 3]} /><div class="texte" set:html={'<h3' + c} /></article>)}</div>
+                  {cta && <div class="texte cartes-pied" set:html={cta} />}
+                </div>);
+              })()
+            : <div class="inner bloc-visuel"><Visuel type={visuelsTexte[nv++ % visuelsTexte.length]} /><div class="texte" set:html={b.html} /></div>)}
       </section>
     );
   })}

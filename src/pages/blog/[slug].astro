@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { articles, versHtml } from '../../lib/textes.js';
+import { mailler, A_LIRE } from '../../lib/maillage.js';
+import { SITE, NOM } from '../../lib/seo.js';
 
 export function getStaticPaths() {
   return articles.map((a, i) => ({
@@ -9,26 +11,43 @@ export function getStaticPaths() {
   }));
 }
 const { a, precedent, suivant } = Astro.props;
+// sous-titres de l'article en H2 (niveau logique sous le H1), même apparence qu'avant
+const corps = mailler(versHtml(a.corps), a.numero, articles).replace(/<h3>/g, '<h2 class="st">').replace(/<\/h3>/g, '</h2>');
+const aLire = (A_LIRE[a.numero] ?? []).map((n) => articles.find((x) => x.numero === n)).filter(Boolean);
 ---
-<Base titre={`${a.titre} | Agence Web JeGO`} description={a.extrait}>
+<Base titre={a.titreSeo ?? `${a.titre} | Agence Web JeGO`} description={a.descriptionSeo} type="article" schema={{
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: a.titre.replace(/\u00a0/g, ' '), description: a.descriptionSeo,
+  mainEntityOfPage: `${SITE}/blog/${a.slug}/`, inLanguage: 'fr-FR', image: `${SITE}/og.jpg`,
+  author: { '@type': 'Organization', name: NOM, url: `${SITE}/` },
+  publisher: { '@id': `${SITE}/#entreprise` },
+}}>
   <section class="hero court">
     <div class="inner">
       <div class="texte">
-        <span class="repere">{a.repere}</span>
         <h1 style="font-size: clamp(1.4rem, 2.3vw, 1.9rem)">{a.titre}</h1>
       </div>
     </div>
   </section>
   <section class="section claire">
     <div class="article-corps">
-      <div class="texte" set:html={versHtml(a.corps)} />
+      <div class="texte" set:html={corps} />
+      <p class="cta article-cta"><a class="btn" href="/contact/">Je demande mon devis 100 % gratuit et sans engagement<span class="fleche" aria-hidden="true">→</span></a></p>
     </div>
+    {aLire.length > 0 && (
+      <aside class="a-lire">
+        <p class="a-lire-titre">À lire aussi</p>
+        <div class="a-lire-grille">
+          {aLire.map((x) => <a href={`/blog/${x.slug}/`}><span class="t">{x.titre}</span><span class="sens" aria-hidden="true">→</span></a>)}
+        </div>
+      </aside>
+    )}
     <nav class="voisins" aria-label="Articles">
       {precedent && (
-        <a href={`/blog/${precedent.slug}/`}><span class="sens" aria-hidden="true">←</span><span class="repere">{precedent.repere}</span><span class="t">{precedent.titre}</span></a>
+        <a href={`/blog/${precedent.slug}/`}><span class="sens" aria-hidden="true">←</span><span class="t">{precedent.titre}</span></a>
       )}
       {suivant && (
-        <a class="suivant" href={`/blog/${suivant.slug}/`}><span class="sens" aria-hidden="true">→</span><span class="repere">{suivant.repere}</span><span class="t">{suivant.titre}</span></a>
+        <a class="suivant" href={`/blog/${suivant.slug}/`}><span class="sens" aria-hidden="true">→</span><span class="t">{suivant.titre}</span></a>
       )}
     </nav>
   </section>

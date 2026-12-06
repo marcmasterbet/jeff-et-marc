@@ -1,54 +1,36 @@
 # Deux experts. Deux savoir-faire. Une seule ambition : développer votre activité.
 
-Derrière l'Agence Web JeGO, il y a deux hommes, deux parcours professionnels et une conviction commune : un site internet doit être bien plus qu'une simple vitrine.
+L'Agence Web JeGO associe 15 ans d'expérience en développement web et 20 ans en copywriting pour accompagner les entreprises du Pays Basque.
 
-Il doit valoriser votre entreprise, inspirer confiance et donner envie à vos futurs clients de travailler avec vous.
-
-C'est en associant 15 ans d'expérience en développement web et 20 ans d'expérience en copywriting que nous avons choisi d'accompagner les entreprises du Pays Basque dans leur développement digital.
+Notre objectif : concevoir des sites internet performants, visibles sur Google et capables de convaincre vos futurs clients.
 
 *[Faisons connaissance]*
 
 ---
 
-## Jeff Bond — Les mots au service de votre réussite.
+## Jeff
 
-Je suis Jeff Bond, copywriter depuis 20 ans et président de l'Agence Web JeGO, basée à Ustaritz, au cœur du Pays Basque.
+Copywriter depuis 20 ans et fondateur de l'Agence Web JeGO à Ustaritz, je rédige les textes de votre site internet pour valoriser votre savoir-faire et rassurer vos futurs clients.
 
-Avant de me consacrer au copywriting, j'ai construit mon expérience dans le développement commercial B2B, notamment en tant que chef des ventes.
+Ma conviction est simple : pour convaincre, il faut d'abord comprendre votre métier et les attentes de vos clients.
 
-Près de 30 années d'expérience commerciale m'ont appris une chose essentielle : pour convaincre, il faut d'abord comprendre.
+Je choisis les mots qui renforcent votre crédibilité, améliorent votre visibilité sur Google et encouragent vos visiteurs à vous contacter.
 
-Comprendre votre métier, les attentes de vos clients, leurs besoins, leurs frustrations et les raisons pour lesquelles ils vous choisissent plutôt qu'un concurrent.
-
-Aujourd'hui, je mets cette expérience au service de votre entreprise.
-
-Mon métier consiste à trouver les mots justes pour valoriser votre savoir-faire, renforcer votre crédibilité, améliorer votre visibilité sur Google et encourager vos visiteurs à passer à l'action.
-
-Je ne rédige pas simplement des textes pour votre site internet.
-
-Je construis votre argumentaire commercial digital.
+*Je ne rédige pas simplement des textes. Je construis votre argumentaire commercial digital.*
 
 *[Échangeons sur votre entreprise et vos ambitions]*
 
 ---
 
-## Marc Bretzner — La technologie au service de votre entreprise.
+## Marc
 
-Je suis Marc Bretzner, développeur web Full Stack depuis 15 ans et fondateur de SEOKRAFT.
+Développeur web depuis 15 ans et fondateur de SEOKRAFT, je crée des sites internet sur mesure, adaptés à votre métier et aux besoins de votre entreprise.
 
-Passionné par le développement informatique, j'accompagne les entreprises et les indépendants dans la conception de solutions digitales personnalisées.
+Je prends en charge toute la partie technique, de la conception à la mise en ligne de votre site.
 
-Ma conviction ? Votre site internet doit s'adapter à votre entreprise, et non l'inverse.
+Je veille à sa rapidité, à sa sécurité, à son bon fonctionnement et à sa visibilité sur Google.
 
-Chaque entreprise possède son identité, ses particularités et ses propres objectifs. C'est pourquoi je privilégie le développement sur mesure, sans modèle préfabriqué imposé.
-
-Je porte une attention particulière à la rapidité de chargement, à la sécurité, à l'ergonomie, au référencement naturel et à la qualité de l'expérience utilisateur.
-
-Mais au-delà de la technique, j'accorde une importance essentielle à l'écoute, à la disponibilité et au travail bien fait.
-
-Avec moi, vous échangez directement avec celui qui développe votre site internet.
-
-Mon ambition n'est pas simplement de vous livrer un site qui fonctionne, mais de construire un outil sur lequel vous pourrez durablement compter.
+*J'assure également son hébergement et sa maintenance pour que vous puissiez vous concentrer pleinement sur votre activité.*
 
 *[Parlons ensemble de votre futur site internet]*
 
@@ -56,46 +38,31 @@ Mon ambition n'est pas simplement de vous livrer un site qui fonctionne, mais de
 
 ## La puissance du code. La force des mots.
 
-Pourquoi avons-nous décidé de travailler ensemble ?
+Un site internet performant qui ne convainc pas perd son intérêt. Des textes convaincants sur un site mal conçu perdent leur efficacité.
 
-Parce qu'un site internet techniquement irréprochable, mais incapable de convaincre, ne remplit pas pleinement son rôle.
+C'est pourquoi nous avons réuni nos compétences.
 
-À l'inverse, des textes commerciaux convaincants perdent de leur efficacité si le site est lent, mal conçu ou difficile à trouver sur Google.
+Marc conçoit, sécurise et optimise votre site internet.
 
-Nous avons donc choisi de réunir nos compétences plutôt que de les opposer.
+Jeff rédige des textes pensés pour améliorer votre visibilité sur Google et convaincre vos futurs clients.
 
-Marc construit votre site.
+*35 années d'expérience cumulée, deux expertises complémentaires et un objectif commun : développer votre entreprise.*
 
-Jeff lui donne une voix.
-
-Ensemble, nous travaillons sur sa performance technique, son référencement naturel, son identité et son efficacité commerciale.
-
-Cette complémentarité nous permet de penser votre site internet dans sa globalité, avec une seule priorité : servir les intérêts de votre entreprise.
-
-35 années d'expérience cumulée, deux interlocuteurs identifiés et une vision commune de votre réussite.
-
-*[Je découvre ce que vos deux expertises peuvent apporter à mon entreprise]*
+*[Je découvre les offres de l'Agence Web JeGO]*
 
 ---
 
-## Une agence web à taille humaine, au service des entreprises du Pays Basque.
+## Une agence web à taille humaine, au cœur du Pays Basque.
 
-Nous savons ce que représente la création et le développement d'une entreprise.
+Basée à Ustaritz, l'Agence Web JeGO accompagne les artisans, commerçants,\
+indépendants et dirigeants de TPE et PME de Bayonne, Anglet, Biarritz et de l'ensemble du\
+Pays Basque.
 
-Les investissements, les responsabilités, les inquiétudes, les décisions difficiles et cette volonté permanente de faire mieux.
+Nous privilégions la proximité, l'écoute, la transparence et le respect de nos engagements.
 
-C'est aussi pour cette raison que nous avons choisi de rendre la création de sites internet professionnels plus accessible, sans sacrifier la qualité ni fragiliser votre trésorerie.
+Chez nous, vous n'êtes pas un numéro de dossier. Vous êtes un entrepreneur qui nous\
+confie son image et sa réputation.
 
-Installée à Ustaritz, l'Agence Web JeGO accompagne les artisans, commerçants, indépendants et dirigeants de TPE et PME de Bayonne, Anglet, Biarritz et de l'ensemble du Pays Basque.
-
-Nous privilégions les relations humaines, la transparence, la proximité et les engagements tenus.
-
-Chez nous, vous n'êtes pas un numéro de dossier.
-
-Vous êtes un entrepreneur qui nous confie une partie de son image, de sa réputation et de son avenir commercial.
-
-Et cette confiance, nous avons la responsabilité de la mériter.
-
-*Vous ne cherchez pas simplement un prestataire. Vous cherchez des professionnels sur lesquels vous pouvez compter.*
+*Votre confiance se mérite. Notre travail doit en être la preuve.*
 
 *[Rencontrons-nous et parlons de votre projet]*

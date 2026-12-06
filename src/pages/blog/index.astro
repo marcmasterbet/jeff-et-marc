@@ -10,7 +10,6 @@ import { articles } from '../../lib/textes.js';
       <div class="liste-articles">
         {articles.map((a) => (
           <a class="carte-article" href={`/blog/${a.slug}/`}>
-            <span class="repere">{a.repere}</span>
             <h2>{a.titre}</h2>
             <p>{a.extrait}</p>
             <span class="suite" aria-hidden="true">→</span>

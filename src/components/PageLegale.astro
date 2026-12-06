@@ -1,0 +1,22 @@
+---
+// Pages légales : texte de Jeff, rendu tel quel dans un seul bloc de lecture.
+import Base from '../layouts/Base.astro';
+import { texte, insecables } from '../lib/textes.js';
+import { Marked } from 'marked';
+interface Props { nom: string }
+const md = texte(Astro.props.nom);
+const titre = md.match(/^# (.+)$/m)![1];
+const corps = new Marked({ gfm: true, breaks: false }).parse(insecables(md.replace(/^# .+\n/m, ''))) as string;
+const html = corps
+  .replace(/<a href="(https?:[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener"')
+  .replace(/(<a href="tel:[^"]+"[^>]*>)([^<]+)/g, (_, a, t) => a + t.replace(/ /g, '\u00a0'))
+  .replace(/<table>/g, '<div class="tableau"><table>').replace(/<\/table>/g, '</table></div>');
+---
+<Base titre={`${titre} | Agence Web JeGO`} description={titre}>
+  <section class="section legal">
+    <div class="inner legal-inner">
+      <h1>{titre}</h1>
+      <div class="legal-corps" set:html={html} />
+    </div>
+  </section>
+</Base>

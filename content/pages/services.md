@@ -1,14 +1,36 @@
 # Création de sites internet au Pays Basque : choisissez votre site, maîtrisez votre budget.
 
-Votre entreprise a besoin d'un site internet professionnel, mais vous ne souhaitez pas mobiliser une partie importante de votre trésorerie ?
+L'Agence Web JeGO vous propose trois formules de création de sites internet sur mesure,\
+dès 65 € HT par mois.
 
-L'Agence Web JeGO vous propose trois formules de création de sites internet sur mesure, accessibles dès 81 € HT par mois.
+Choisissez l'offre adaptée à votre activité et à votre budget.
 
-Que vous soyez artisan, commerçant, indépendant ou dirigeant d'une TPE ou PME, choisissez la formule adaptée à votre activité, à vos ambitions et à votre budget.
-
-Un paiement mensuel sur 12 ou 24 mois, un accompagnement personnalisé et un site internet qui vous appartient à la fin de votre engagement.
+*Une mensualité fixe sur 12 ou 24 mois, un accompagnement personnalisé et un site\
+internet qui vous appartient à terme.*
 
 *[Je découvre les trois offres]*
+
+---
+
+## Trois formules. Les mêmes exigences. Tout compris.
+
+Que vous choisissiez une landing page, un site vitrine ou un site e-commerce, nous\
+prenons tout en charge :
+
+- Création de votre site internet sur mesure.
+- Design graphique personnalisé.
+- Rédaction des textes par un copywriter.
+- Optimisation du référencement naturel (SEO).
+- Mise en ligne et hébergement.
+- Sécurité, sauvegardes et maintenance.
+- Modifications illimitées pendant votre engagement.
+
+Seul le nom de domaine reste à votre charge.
+
+*Une mensualité fixe sur 12 ou 24 mois, sans frais de rachat :\
+après règlement intégral de votre contrat, votre site internet vous appartient.*
+
+Choisissez simplement la formule adaptée à votre activité.
 
 ---
 
@@ -38,10 +60,10 @@ Cette formule est idéale pour les professionnels qui souhaitent disposer d'une 
 
 *Vos mensualités :*
 
-- Engagement 12 mois : *150 € HT/mois.*
-- Engagement 24 mois : *81 € HT/mois.*
+- Engagement 12 mois : *119 € HT/mois.*
+- Engagement 24 mois : *65 € HT/mois.*
 
-Coût total hors frais de mise en service : 1 800 € HT sur 12 mois ou 1 944 € HT sur 24 mois.
+Coût total : 1 428 € HT sur 12 mois ou 1 560 € HT sur 24 mois.
 
 *[Je souhaite créer ma landing page]*
 
@@ -68,10 +90,10 @@ Cette formule vous permet de disposer d'un véritable site vitrine professionnel
 
 *Vos mensualités :*
 
-- Engagement 12 mois : *310 € HT/mois.*
-- Engagement 24 mois : *168 € HT/mois.*
+- Engagement 12 mois : *199 € HT/mois.*
+- Engagement 24 mois : *109 € HT/mois.*
 
-Coût total hors frais de mise en service : 3 720 € HT sur 12 mois ou 4 032 € HT sur 24 mois.
+Coût total : 2 388 € HT sur 12 mois ou 2 616 € HT sur 24 mois.
 
 *[Je souhaite créer mon site vitrine]*
 
@@ -96,10 +118,10 @@ Cette formule s'adresse aux entreprises et aux commerçants qui souhaitent déve
 
 *Vos mensualités :*
 
-- Engagement 12 mois : *510 € HT/mois.*
-- Engagement 24 mois : *276 € HT/mois.*
+- Engagement 12 mois : *349 € HT/mois.*
+- Engagement 24 mois : *189 € HT/mois.*
 
-Coût total hors frais de mise en service : 6 120 € HT sur 12 mois ou 6 624 € HT sur 24 mois.
+Coût total : 4 188 € HT sur 12 mois ou 4 536 € HT sur 24 mois.
 
 *[Je souhaite créer mon site e-commerce]*
 
@@ -128,8 +150,8 @@ Coût total hors frais de mise en service : 6 120 € HT sur 12 mois ou 6 624 �
 | Support prioritaire           | —            | —            | ✓               |
 | Propriété en fin d'engagement | ✓            | ✓            | ✓               |
 | Frais de rachat               | 0 €          | 0 €          | 0 €             |
-| *Mensualité HT sur 12 mois* | *150 €*    | *310 €*    | *510 €*       |
-| *Mensualité HT sur 24 mois* | *81 €*     | *168 €*    | *276 €*       |
+| *Mensualité HT sur 12 mois* | *119 €*    | *199 €*    | *349 €*       |
+| *Mensualité HT sur 24 mois* | *65 €*     | *109 €*    | *189 €*       |
 
 Les frais de mise en service et le montant total de votre engagement sont précisés dans votre devis avant toute signature.
 
@@ -173,19 +195,20 @@ Notre ambition : concevoir un site internet qui ne se contente pas d'exister, ma
 
 ## Vous payez votre site internet chaque mois. À terme, il vous appartient.
 
-Pourquoi continuer à payer indéfiniment pour un site internet qui ne vous appartient pas ?
+Pourquoi payer indéfiniment pour un site qui ne vous appartient pas ?
 
-Chez JeGO, nous avons choisi un modèle différent.
+Chez JeGO, votre mensualité reste fixe pendant votre engagement de 12 ou 24 mois et\
+comprend les prestations de votre formule.
 
-Pendant votre engagement de 12 ou 24 mois, vous bénéficiez d'une mensualité fixe comprenant les prestations de votre formule.
+À son terme, après règlement intégral, vous devenez propriétaire de votre site internet,\
+sans frais de rachat.
 
-À la fin de votre engagement et après règlement intégral de votre contrat, vous devenez propriétaire de votre site internet, sans frais de rachat.
+Vous pouvez conserver notre service d'hébergement et de maintenance à tarif réduit, sans\
+nouvel engagement, ou choisir un autre prestataire.
 
-Vous pouvez alors choisir de conserver notre service d'hébergement et de maintenance, avec une mensualité réduite et sans nouvel engagement, ou confier votre site à un autre prestataire.
+Vous gardez la maîtrise de votre budget et de votre avenir digital.
 
-Vous gardez ainsi la maîtrise de votre budget, de votre site internet et de votre avenir digital.
-
-*[Je souhaite devenir propriétaire de mon site internet]*
+*[Je souhaite devenir propriétaire de mon site internet.]*
 
 ---
 
@@ -225,11 +248,7 @@ De la première discussion à la mise en ligne, vous savez qui travaille sur vot
 
 ### Combien coûte la création d'un site internet au Pays Basque ?
 
-Nos offres commencent à 81 € HT par mois avec un engagement de 24 mois. Le tarif dépend du nombre de pages, des fonctionnalités souhaitées et de la durée d'engagement.
-
-### Quelle est la différence entre une landing page, un site vitrine et un site e-commerce ?
-
-Une landing page présente votre activité sur une seule page. Un site vitrine permet de détailler vos prestations sur plusieurs pages. Un site e-commerce vous permet de développer la vente de vos produits ou prestations en ligne.
+Nos offres commencent à 65 € HT par mois avec un engagement de 24 mois. Le tarif dépend du nombre de pages, des fonctionnalités souhaitées et de la durée d'engagement.
 
 ### Puis-je faire créer un site internet si j'en possède déjà un ?
 
@@ -253,7 +272,7 @@ Nos sites sont conçus en tenant compte des bonnes pratiques techniques du réf�
 
 ### Puis-je demander des modifications après la mise en ligne ?
 
-Oui. Chaque formule comprend un temps de modifications mensuelles, allant de 30 minutes à 2 heures selon votre offre.
+Oui. Modifications illimitées pendant votre engagement.
 
 ### Que se passe-t-il à la fin de mon engagement ?
 
@@ -266,6 +285,10 @@ Oui. Basée à Ustaritz, l'Agence Web JeGO accompagne les professionnels de Bayo
 ### Votre devis est-il gratuit ?
 
 Oui. Notre premier échange et votre devis personnalisé sont 100 % gratuits et sans engagement.
+
+### Quelle est la différence entre une landing page, un site vitrine et un site e-commerce ?
+
+Une landing page présente votre activité sur une seule page. Un site vitrine permet de détailler vos prestations sur plusieurs pages. Un site e-commerce vous permet de développer la vente de vos produits ou prestations en ligne.
 
 *[Je pose mes questions directement aux experts]*
 

@@ -1,0 +1,73 @@
+---
+// Visuels de section : dessins au trait doré (aucun texte), ou photos du projet.
+interface Props { type: string }
+const { type } = Astro.props;
+// descriptions des photos pour Google et les lecteurs d'écran
+const ALT: Record<string, string> = {
+  coffre: 'Coffre-fort noir et doré, symbole de trésorerie préservée',
+  recherche: 'Loupe sur des résultats de recherche Google affichés sur un ordinateur portable',
+  cles: "Jeff et Marc de l'Agence Web JeGO remettant les clés d'un site internet",
+  puzzle: 'Jeff et Marc assemblant deux pièces de puzzle : la plume du copywriting et le code du développement web',
+  chaine: "Ordinateur portable libéré d'une chaîne et d'un cadenas dorés, avec sa clé",
+  'tout-compris': "Ordinateur entouré des services inclus : hébergement, sécurité, maintenance, statistiques et design",
+};
+const g = { fill: 'none', stroke: 'url(#or)', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const;
+---
+<div class={`visuel visuel-${type}`}>
+  {type === 'duo' && <img class="v-photo v-carre" src="/equipe/duo.webp" alt="Jeff, copywriter, et Marc, développeur web, fondateurs de l'Agence Web JeGO" width="900" height="900" loading="lazy" />}
+  {type === 'ecran' && <img class="v-photo" src="/intro/ouvert.webp" alt="" width="1920" height="1080" loading="lazy" />}
+  {type === 'agence' && <img class="v-photo v-carre" src="/equipe/agence-duo.webp" alt="Jeff et Marc devant la façade de l'Agence Web JeGO" width="900" height="900" loading="lazy" />}
+  {type.startsWith('photo:') && <img class="v-photo v-carre" src={`/visuels/${type.slice(6)}.webp`} alt={ALT[type.slice(6)] ?? ''} width="900" height="900" loading="lazy" />}
+  {type === 'paysage' && <img class="v-photo" src="/intro/paysage.webp" alt="" width="2400" height="1602" loading="lazy" />}
+  {!['duo', 'ecran', 'paysage', 'agence'].includes(type) && !type.startsWith('photo:') && (
+    <svg viewBox="0 0 400 280" role="presentation">
+      <defs><linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d58a" /><stop offset="1" stop-color="#b98a2f" /></linearGradient></defs>
+      {type === 'tresorerie' && (<g {...g}>
+        <path d="M40 230h320" opacity=".4" />
+        {[0,1,2,3,4,5,6,7,8,9,10,11].map((i) => <rect x={58 + i * 25} y="150" width="13" height="80" rx="3" fill="rgba(214,169,74,.18)" />)}
+        <path d="M58 132h288" stroke-dasharray="4 7" opacity=".7" />
+        <circle cx="310" cy="72" r="34" fill="rgba(214,169,74,.12)" /><path d="M324 56a20 20 0 100 32M294 66h22M294 78h20" />
+        <path d="M70 80c30-34 70-34 100 0" opacity=".5" /><path d="M162 68l8 12-14 2" opacity=".5" />
+      </g>)}
+      {type === 'recherche' && (<g {...g}>
+        <rect x="130" y="24" width="140" height="232" rx="20" fill="rgba(214,169,74,.06)" />
+        <rect x="146" y="50" width="108" height="24" rx="12" /><circle cx="160" cy="62" r="5" /><path d="M164 66l4 4" />
+        {[0,1,2].map((i) => <g opacity={1 - i * 0.28}><rect x="146" y={90 + i * 50} width="108" height="38" rx="8" fill="rgba(214,169,74,.10)" /><path d={`M156 ${103 + i * 50}h60M156 ${115 + i * 50}h84`} stroke-width="1.5" /></g>)}
+        <path d="M320 96c0 22-24 46-24 46s-24-24-24-46a24 24 0 0148 0z" fill="rgba(214,169,74,.14)" /><circle cx="296" cy="96" r="8" />
+        <path d="M60 150a34 34 0 1068 0 34 34 0 10-68 0M118 176l22 22" opacity=".55" />
+      </g>)}
+      {type === 'complementarite' && (<g {...g}>
+        <rect x="36" y="60" width="150" height="160" rx="16" fill="rgba(214,169,74,.07)" /><path d="M92 112l-28 28 28 28M130 112l28 28-28 28M118 100l-14 80" />
+        <rect x="214" y="60" width="150" height="160" rx="16" fill="rgba(214,169,74,.07)" /><path d="M240 104h98M240 128h80M240 152h98M240 176h54" /><path d="M330 196l-22 8 6-22 34-34 16 16z" fill="rgba(214,169,74,.2)" />
+        <path d="M186 140h28" stroke-width="3" /><circle cx="200" cy="140" r="12" fill="#0e0d0b" /><path d="M194 140h12M200 134v12" />
+      </g>)}
+      {type === 'propriete' && (<g {...g}>
+        <rect x="70" y="56" width="200" height="140" rx="12" fill="rgba(214,169,74,.07)" /><path d="M70 82h200" /><circle cx="86" cy="69" r="3" /><circle cx="98" cy="69" r="3" /><circle cx="110" cy="69" r="3" />
+        <path d="M94 110h90M94 130h60M94 150h110" opacity=".6" />
+        <circle cx="286" cy="188" r="30" fill="rgba(214,169,74,.16)" /><circle cx="286" cy="188" r="10" /><path d="M308 210l44 44M336 238l-12 12M348 250l-10 10" stroke-width="3" />
+      </g>)}
+      {type === 'etapes' && (<g {...g}>
+        <path d="M50 210C110 210 100 150 160 150S210 90 270 90s50-40 90-40" stroke-dasharray="3 8" />
+        {[[50,210],[112,178],[160,150],[214,118],[270,90],[350,52]].map(([x, y], i) => <g><circle cx={x} cy={y} r={i === 5 ? 18 : 12} fill={i === 5 ? 'rgba(214,169,74,.3)' : '#0e0d0b'} />{i === 5 && <path d={`M${x - 7} ${y}l5 5 9-10`} />}</g>)}
+      </g>)}
+      {type === 'contact' && (<g {...g}>
+        <path d="M60 60h190a16 16 0 0116 16v84a16 16 0 01-16 16H130l-40 34v-34H60a16 16 0 01-16-16V76a16 16 0 0116-16z" fill="rgba(214,169,74,.08)" /><path d="M76 100h140M76 128h96" opacity=".7" />
+        <path d="M300 120h44a14 14 0 0114 14v60a14 14 0 01-14 14h-10v26l-30-26h-4" opacity=".6" />
+        <circle cx="330" cy="164" r="3" /><circle cx="316" cy="164" r="3" />
+      </g>)}
+      {type === 'code' && (<g {...g}>
+        <rect x="60" y="40" width="280" height="200" rx="16" fill="rgba(214,169,74,.07)" /><path d="M60 72h280" opacity=".5" /><circle cx="80" cy="56" r="4" /><circle cx="96" cy="56" r="4" />
+        <path d="M150 120l-36 36 36 36M250 120l36 36-36 36M220 104l-40 104" stroke-width="3" />
+      </g>)}
+      {type === 'plume' && (<g {...g}>
+        <rect x="80" y="30" width="200" height="220" rx="14" fill="rgba(214,169,74,.07)" /><path d="M110 80h140M110 110h110M110 140h140M110 170h70" opacity=".7" />
+        <path d="M300 250l-44 14 12-44 70-70 32 32z" fill="rgba(214,169,74,.2)" stroke-width="3" /><path d="M318 170l32 32" />
+      </g>)}
+      {type === 'croissance' && (<g {...g}>
+        <path d="M50 230h310M50 230V50" opacity=".4" />
+        <path d="M60 200l60-30 50 14 60-60 50 10 70-74" stroke-width="3" /><path d="M318 60h32v32" stroke-width="3" />
+        <path d="M60 200l60-30 50 14 60-60 50 10 70-74V230H60z" fill="rgba(214,169,74,.10)" stroke="none" />
+      </g>)}
+    </svg>
+  )}
+</div>

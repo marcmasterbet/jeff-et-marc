@@ -27,6 +27,12 @@ const types: Record<string, { type: string; name: string; auto: string }> = {
       <!-- Envoi du formulaire : à brancher (service d'envoi d'e-mails à choisir avec Marc). -->
       <form class="formulaire" method="post" action="#" onsubmit="return false;">
         {champs.map((c) => {
+          if (c === 'Décris-nous ton projet en quelques lignes :') return (
+            <div class="champ champ-large">
+              <label for="message">{c.replace(/ :$/, '')} <span class="optionnel">(optionnel)</span> :</label>
+              <textarea id="message" name="message" rows="5"></textarea>
+            </div>
+          );
           const t = types[c] ?? { type: 'text', name: c, auto: 'off' };
           return (
             <div class="champ">

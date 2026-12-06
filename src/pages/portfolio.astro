@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { texte, insecables } from '../lib/textes.js';
+import { SITES } from '../data-portfolio.js';
+
+const md = texte('portfolio');
+const titre = insecables(md.match(/^## (.+)$/m)![1]);
+const paras = md.split('\n\n').slice(1).map((p) => insecables(p.trim())).filter(Boolean);
+const adresse = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+<Base titre={`${titre} | Agence Web JeGO`} description={paras[0]}>
+  <section class="hero court">
+    <div class="inner">
+      <div class="texte">
+        <h1>{titre}</h1>
+        {paras.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+  <section class="section portfolio">
+    <div class="inner">
+      <div class="realisations">
+        {SITES.map((s, i) => (
+          <a class="realisation" href={s.lien} target="_blank" rel="noopener">
+            <div class="real-ecran"><img src={s.image} alt={`Aperçu du site ${s.titre}`} width="800" height="500" loading={i < 2 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} /></div>
+            <div class="real-corps">
+              <div>
+                <h2>{s.titre}</h2>
+                <span class="real-lien">{adresse(s.lien)} <span aria-hidden="true">↗</span></span>
+              </div>
+            </div>
+          </a>
+        ))}
+        <a class="realisation realisation-cta" href="/contact/">
+          <div class="real-ecran"><img src="/portfolio/votre-projet.webp" alt="Ordinateur portable affichant le logo de l'Agence Web JeGO" width="1600" height="1000" loading="lazy" /></div>
+          <div class="real-corps">
+            <div>
+              <h2>Cette place t'est réservée.</h2>
+              <span class="btn">Lançons ton projet dès aujourd'hui.<span class="fleche" aria-hidden="true">→</span></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

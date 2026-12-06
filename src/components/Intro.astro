@@ -14,14 +14,15 @@ import path from 'node:path';
 
 const dossier = path.join(process.cwd(), 'public', 'intro');
 const existe = (f: string) => fs.existsSync(path.join(dossier, f));
-const pret = existe('ferme.jpg') && existe('ouverture.mp4') && existe('ouvert.jpg');
+const pret = existe('ferme.webp') && existe('ouverture.mp4') && existe('ouvert.webp');
+const facade = !!import.meta.env.PUBLIC_INTRO_FACADE && existe('ouvert-facade.webp'); // maquette : façade de l'agence sur l'écran
 const videoPlongee = existe('plongee.mp4'); // facultative : sinon, zoom dans l'écran sur l'image HD
 ---
 {pret && (
-  <div id="intro" class="intro" data-etape="ferme">
-    <img class="intro-media intro-ferme" src="/intro/ferme.jpg" alt="" fetchpriority="high" />
-    <video class="intro-media intro-v1" muted playsinline preload="auto" poster="/intro/ferme.jpg"><source src="/intro/ouverture.webm" type="video/webm" /><source src="/intro/ouverture.mp4" type="video/mp4" /></video>
-    <img class="intro-media intro-ouvert" src="/intro/ouvert.jpg" alt="" />
+  <div id="intro" class:list={["intro", { facade }]} data-etape="ferme" data-pause={facade ? 1500 : 500}>
+    <img class="intro-media intro-ferme" src="/intro/ferme.webp" srcset="/intro/ferme-960.webp 960w, /intro/ferme.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" />
+    <video class="intro-media intro-v1" muted playsinline preload="auto" poster="/intro/ferme.webp"><source src="/intro/ouverture.webm" type="video/webm" /><source src="/intro/ouverture.mp4" type="video/mp4" /></video>
+    <img class="intro-media intro-ouvert" src={facade ? "/intro/ouvert-facade.webp" : "/intro/ouvert.webp"} alt="" width="1920" height="1080" />
     {videoPlongee && <video class="intro-media intro-v2" src="/intro/plongee.mp4" muted playsinline preload="auto"></video>}
     <div class="intro-signe" aria-hidden="true">
       <svg width="26" height="40" viewBox="0 0 26 40" fill="none"><rect x="1" y="1" width="24" height="38" rx="12" stroke="currentColor" stroke-width="1.5"></rect><rect class="molette" x="11.5" y="8" width="3" height="8" rx="1.5" fill="currentColor"></rect></svg>
@@ -53,8 +54,21 @@ const videoPlongee = existe('plongee.mp4'); // facultative : sinon, zoom dans l'
   .intro[data-etape='zoom'] { background: transparent; }
   .intro.partie { opacity: 0; pointer-events: none; }
   html.intro-active, html.intro-active body { overflow: hidden; }
+  .intro-signe { display: none !important; }
+  /* téléphone tenu droit : on voit l'ordinateur en entier au lieu d'un morceau d'écran */
+  @media (orientation: portrait) and (max-width: 900px) { .intro, .intro[data-etape='zoom'] { background: #000 !important; } .intro-media { object-fit: contain; } .intro[data-etape='zoom'] .intro-ouvert { transform: scale(4.2); } }
+  /* maquette façade : la vidéo reste dessous, la façade s'allume en fondu sur l'écran, puis on entre par la porte */
+  .intro.facade[data-etape='ouvert'] .intro-v1, .intro.facade[data-etape='zoom'] .intro-v1 { opacity: 1; }
+  .intro.facade .intro-ouvert { transform-origin: 50% 55%; transition: opacity 0.9s ease, transform 1.9s cubic-bezier(0.65, 0, 0.35, 1), filter 1.9s; }
+  .intro.facade[data-etape='zoom'] .intro-v1 { transform: scale(2.6); transform-origin: 50% 55%; transition: transform 1.9s cubic-bezier(0.65, 0, 0.35, 1); }
 </style>
 
+<button class="revoir-intro" type="button" id="revoir-intro"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Revoir l'ouverture</span></button>
+<style is:global>
+  .revoir-intro { position: absolute; right: 22px; bottom: 18px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(242,213,138,0.55); background: rgba(0,0,0,0.45); color: #f2d58a; font: 500 13px/1 Inter, system-ui, sans-serif; cursor: pointer; transition: background .25s, border-color .25s; }
+  .revoir-intro:hover { background: rgba(0,0,0,0.75); border-color: #f2d58a; }
+  .hero { position: relative; }
+</style>
 <script>
   function lancerIntro() {
     const intro = document.getElementById('intro');
@@ -96,7 +110,9 @@ const videoPlongee = existe('plongee.mp4'); // facultative : sinon, zoom dans l'
       }
       // pendant une vidéo, on ignore les gestes pour ne rien sauter
     };
-    v1.addEventListener('ended', () => etape('ouvert'));
+    // tout s'enchaîne seul, sans clic : ouverture, courte pause sur l'écran, puis entrée dans le site
+    v1.addEventListener('ended', () => { etape('ouvert'); setTimeout(() => { if (intro.dataset.etape === 'ouvert') avancer(); }, Number(intro.dataset.pause) || 500); });
+    setTimeout(() => { if (intro.dataset.etape === 'ferme') avancer(); }, 700);
     v2?.addEventListener('ended', () => { etape('fin'); terminer(); });
     v1.addEventListener('error', terminer);
     v2?.addEventListener('error', terminer);
@@ -123,6 +139,14 @@ const videoPlongee = existe('plongee.mp4'); // facultative : sinon, zoom dans l'
     intro.querySelector('.intro-passer')!.addEventListener('click', terminer);
     function retirer() { window.removeEventListener('keydown', clavier); }
   }
+  function placerRevoir() {
+    const b = document.getElementById('revoir-intro'); const h = document.querySelector('.hero');
+    if (!b || !h) return;
+    h.appendChild(b);
+    b.onclick = () => { try { sessionStorage.removeItem('intro-vue'); } catch {} window.scrollTo(0, 0); location.reload(); };
+  }
+  placerRevoir();
+  document.addEventListener('astro:page-load', placerRevoir);
   document.addEventListener('astro:page-load', lancerIntro);
   if (!document.querySelector('meta[name="astro-view-transitions-enabled"]')) lancerIntro();
 </script>
