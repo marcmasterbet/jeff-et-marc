@@ -1,26 +1,101 @@
 ---
-// Affiche les sections d'une page, dans l'ordre des textes de Jeff.
-// La première section devient le grand en-tête (héros) ; les suivantes
-// alternent anthracite et blanc minéral.
+// Mise en page « éditoriale » : chaque section = titre à gauche (reste visible
+// pendant la lecture), texte de Jeff à droite. Aucun mot n'est modifié.
 import { sections, versHtml } from '../lib/textes.js';
+import Visuel from './Visuel.astro';
 
-interface Props { md: string; fond?: string; ids?: Record<string, string>; court?: boolean; photos?: Record<string, { src: string; nom: string }>; }
-const { md, fond, ids = {}, court = false, photos = {} } = Astro.props;
-const blocs = sections(md).map((s) => {
+interface Props { md: string; fond?: string; ids?: Record<string, string>; court?: boolean; photos?: Record<string, { src: string; nom: string }>; duo?: string[]; visuels?: string[]; variante?: string; insererAvant?: string; }
+const { md, fond, ids = {}, court = false, photos = {}, duo = [], visuels = [], variante = '', insererAvant = '' } = Astro.props;
+const insertion = Astro.slots.has('insert') ? await Astro.slots.render('insert') : '';
+let nv = 0;
+const brut = sections(md);
+const blocs = brut.map((s) => {
   const id = Object.entries(ids).find(([debut]) => s.includes(debut))?.[1];
-  return { html: versHtml(s), id };
+  const html = versHtml(s);
+  const i = html.indexOf('</h2>');
+  return i > -1
+    ? { id, titre: html.slice(0, i + 5), corps: html.slice(i + 5), html }
+    : { id, titre: '', corps: html, html };
 });
 const [hero, ...suite] = blocs;
+// présentation « Jeff / Marc » en diaporama : le nom en grand, la suite du titre en dessous
+const diapos = suite.filter((b) => b.id && duo.includes(b.id)).map((b) => {
+  const t = b.titre.replace(/^<h2>|<\/h2>$/g, '');
+  const [nom, ...reste] = t.split(' — ');
+  return { ...b, nom, sous: reste.length ? '— ' + reste.join(' — ') : '' };
+});
+const premierDuo = suite.findIndex((b) => b.id && duo.includes(b.id));
+// phrases fortes de Jeff (lignes en italique, hors boutons et intitulés) pour le bandeau défilant
+const phrases = [...md.matchAll(/^\*([^*\[\]\n]+[^:\s])\*$/gm)].map((m) => m[1]).filter((t) => !/^\d+\./.test(t));
 ---
 <section class:list={['hero', { court }]} id={hero.id}>
-  {fond && <div class="fond" style={`background-image:url('${fond}')`} aria-hidden="true"></div>}
+  {fond && <div class="fond" style={`--fond:url('${fond}');--fond-m:url('${fond.replace(/\.webp$/, '-1080.webp')}')`} aria-hidden="true"></div>}
   <div class="inner"><div class="texte" set:html={hero.html} /></div>
 </section>
-{suite.map((b, i) => (
-  <section class:list={['section', i % 2 === 0 ? 'claire' : 'sombre']} id={b.id}>
-    <div class:list={['inner', { 'avec-photo': b.id && photos[b.id] }]}>
-      {b.id && photos[b.id] && <img class="portrait" src={photos[b.id].src} alt={photos[b.id].nom} width="800" height="1000" loading="lazy" />}
-      <div class="texte" set:html={b.html} />
+{suite.map((b, i) => (b.id && duo.includes(b.id)) ? (i === premierDuo && (variante ? (
+  <section class="section">
+    <div class={`inner duo2 duo2-${variante}`}>
+      {diapos.map((d, n) => (
+        <article class="pers" id={d.id}>
+          {photos[d.id!] && <img class="pers-photo" src={photos[d.id!].src} srcset={`${photos[d.id!].src.replace(/\.webp$/, '-600.webp')} 600w, ${photos[d.id!].src} 1000w`} sizes="(max-width: 900px) 80vw, 400px" alt={photos[d.id!].nom} width="1000" height="1000" loading={n === 0 ? 'eager' : 'lazy'} fetchpriority={n === 0 ? 'high' : undefined} />}
+          <h2 class="pers-tete"><span class="nom" set:html={d.nom} />{d.sous && <span class="sous" set:html={d.sous} />}</h2>
+          <div class="pers-corps texte" set:html={d.corps} />
+        </article>
+      ))}
     </div>
   </section>
-))}
+) : (
+  <section class="section duo">
+    <div class="inner">
+      <div class="duo-cadre">
+        <button class="duo-fleche duo-prec" type="button" aria-label="Précédent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <div class="duo-piste">
+          {diapos.map((d) => (
+            <article class="diapo" id={d.id}>
+              {photos[d.id!] && <img class="diapo-photo" src={photos[d.id!].src} alt={photos[d.id!].nom} width="800" height="1000" loading="lazy" />}
+              <div class="diapo-txt">
+                <h2 class="diapo-titre"><span class="nom" set:html={d.nom} />{d.sous && <span class="sous" set:html={d.sous} />}</h2>
+                <div class="barre texte" set:html={d.corps} />
+              </div>
+            </article>
+          ))}
+        </div>
+        <button class="duo-fleche duo-suiv" type="button" aria-label="Suivant"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
+      <div class="duo-points" aria-hidden="true">{diapos.map(() => <span></span>)}</div>
+    </div>
+  </section>
+))) : (<>
+  {insererAvant && b.titre.includes(insererAvant) && <Fragment set:html={insertion} />}
+  <section class="section chapitre" id={b.id}>
+    <div class="inner chap">
+      <div class="chap-titre">
+        <span class="noeud" aria-hidden="true"></span>
+        {b.id && photos[b.id] && <img class="portrait" src={photos[b.id].src} alt={photos[b.id].nom} width="800" height="1000" loading="lazy" />}
+        <div set:html={b.titre} />
+        {visuels.length > 0 && <Visuel type={visuels[nv++ % visuels.length]} />}
+      </div>
+      <div class="chap-corps texte" set:html={b.corps} />
+    </div>
+  </section>
+</>))}
+
+<script>
+  function diaporama() {
+    document.querySelectorAll('.duo-cadre').forEach((c) => {
+      const piste = c.querySelector('.duo-piste') as HTMLElement;
+      const points = c.parentElement!.querySelectorAll('.duo-points span');
+      const aller = (sens: number) => piste.scrollBy({ left: sens * piste.clientWidth, behavior: 'smooth' });
+      (c.querySelector('.duo-prec') as HTMLElement).onclick = () => aller(-1);
+      (c.querySelector('.duo-suiv') as HTMLElement).onclick = () => aller(1);
+      const maj = () => {
+        const i = Math.round(piste.scrollLeft / piste.clientWidth);
+        points.forEach((p, k) => p.classList.toggle('actif', k === i));
+      };
+      piste.addEventListener('scroll', maj, { passive: true }); maj();
+      piste.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') aller(1); if (e.key === 'ArrowLeft') aller(-1); });
+    });
+  }
+  document.addEventListener('astro:page-load', diaporama);
+  if (!document.querySelector('meta[name="astro-view-transitions-enabled"]')) diaporama();
+</script>

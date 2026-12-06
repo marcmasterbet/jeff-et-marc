@@ -1,3 +1,4 @@
+import { ARTICLES_SEO, descriptionArticle } from './seo.js';
 // Lecture et mise en forme des textes de Jeff.
 // RÈGLE DU PROJET : les textes ne sont jamais modifiés. Ce fichier ne fait
 // que les transformer en HTML (titres, paragraphes, boutons, tableaux).
@@ -21,6 +22,8 @@ export function sections(md) {
 
 // Où mène chaque bouton (le libellé reste celui de Jeff, mot pour mot).
 const LIENS = {
+  "Je découvre les offres de l'Agence Web JeGO": '/services/#offres',
+  'Je découvre les offres mensuelles': '/services/#offres',
   'Je découvre une nouvelle façon de créer mon site internet': '/services/',
   'Je découvre comment préserver ma trésorerie': '/services/#offres',
   'Je découvre les deux experts derrière JeGO': '/a-propos/',
@@ -29,7 +32,7 @@ const LIENS = {
   'Je découvre les trois offres': '#offres',
   'Je consulte les tarifs et les prestations de création de sites internet': '/services/#offres',
   'Je découvre les formules de paiement mensuel proposées par JeGO': '/services/#offres',
-  'Je compare les différents types de sites internet': '/services/#comparatif',
+  'Je compare les différents types de sites internet': '/services/',
   "Je découvre les solutions d'hébergement et de maintenance de JeGO": '/services/#offres',
 };
 export const lienBouton = (libelle) => LIENS[libelle] ?? '/contact/';
@@ -49,6 +52,8 @@ export function insecables(s) {
 
 export function versHtml(md) {
   let html = marked.parse(insecables(md));
+  // retour à la ligne forcé suivi d'un blanc : si le retour est masqué, les mots restent séparés
+  html = html.replace(/<br>(?!\n)/g, '<br>\n');
   // *[Libellé]* seul sur sa ligne = bouton
   html = html.replace(/<p><em>\[([^\]]+)\]<\/em><\/p>/g, (_, l) =>
     `<p class="cta"><a class="btn" href="${lienBouton(decode(l))}">${l}<span class="fleche" aria-hidden="true">→</span></a></p>`);
@@ -57,7 +62,7 @@ export function versHtml(md) {
   // *Libellé :* = intitulé
   html = html.replace(/<p><em>([^<]+[ \u00A0]:)<\/em><\/p>/g, '<p class="intitule">$1</p>');
   // autre phrase en italique seule = phrase d'accroche
-  html = html.replace(/<p><em>([^<]+)<\/em><\/p>/g, '<p class="accroche">$1</p>');
+  html = html.replace(/<p><em>((?:[^<]|<br>\n?)+)<\/em><\/p>/g, '<p class="accroche">$1</p>');
   // tableaux : défilement horizontal sur téléphone
   html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
   return html;
@@ -66,11 +71,14 @@ export function versHtml(md) {
 // ---------- Blog ----------
 const TITRE = /^# (ARTICLE (\d+)) — (.+)$/m;
 
+export const ARTICLES_PUBLIES = 24;
+
 export const articles = Object.entries(blogBrut)
   .map(([chemin, brut]) => {
     const md = brut.replace(/\r\n/g, '\n');
     const m = md.match(TITRE);
-    const slug = chemin.split('/').pop().replace(/\.md$/, '').replace(/^\d+-/, '');
+    const numero = Number(md.match(TITRE)[2]);
+    const slug = ARTICLES_SEO[numero]?.[0] ?? chemin.split('/').pop().replace(/\.md$/, '').replace(/^\d+-/, '');
     const corps = md.replace(TITRE, '').trim();
     const premierParagraphe = corps.split(/\n\n/).find((p) => p && !p.startsWith('#')) ?? '';
     return {
@@ -80,6 +88,10 @@ export const articles = Object.entries(blogBrut)
       titre: insecables(m[3]),
       corps,
       extrait: insecables(premierParagraphe),
+      titreSeo: ARTICLES_SEO[numero]?.[1],
+      descriptionSeo: descriptionArticle(corps),
     };
   })
-  .sort((a, b) => a.numero - b.numero);
+  .sort((a, b) => a.numero - b.numero)
+  // Publication progressive : augmenter ce nombre pour mettre en ligne l'article suivant.
+  .slice(0, ARTICLES_PUBLIES);

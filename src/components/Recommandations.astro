@@ -1,0 +1,50 @@
+---
+// Recommandations LinkedIn données par Jeff, mot pour mot. Bandeau qui défile ;
+// un clic sur une carte ouvre la recommandation en entier.
+import recos from '../data-recommandations.json';
+const paras = (t: string) => t.split(/\n\s*\n/).map((p) => p.split('\n'));
+---
+<section class="section recos" aria-labelledby="recos-titre">
+  <div class="inner recos-tete">
+    <h2 id="recos-titre">Ils nous recommandent sur LinkedIn</h2>
+    <p>Les mots de ceux qui nous ont fait confiance.</p>
+  </div>
+  <div class="recos-bande">
+    <div class="recos-piste">
+      {[0, 1].map((k) => recos.map((r, i) => (
+        <button type="button" class="reco" data-reco={i} aria-hidden={k === 1 ? 'true' : undefined} tabindex={k === 1 ? -1 : undefined}>
+          <span class="reco-guill" aria-hidden="true">“</span>
+          <span class="reco-texte">{r.texte.replace(/\s*\n\s*/g, ' ')}</span>
+          <span class="reco-qui">
+            <span class="reco-ini" aria-hidden="true">{r.initiales}</span>
+            <span><strong>{r.nom}</strong><small>{r.role}</small></span>
+          </span>
+        </button>
+      )))}
+    </div>
+  </div>
+  {recos.map((r, i) => (
+    <dialog class="reco-fenetre" id={`reco-${i}`}>
+      <button type="button" class="reco-fermer" aria-label="Fermer">×</button>
+      <span class="reco-guill" aria-hidden="true">“</span>
+      <div class="reco-plein">
+        {paras(r.texte).map((lignes) => <p>{lignes.map((l, j) => <>{j > 0 && <br />}{l}</>)}</p>)}
+      </div>
+      <div class="reco-qui">
+        <span class="reco-ini" aria-hidden="true">{r.initiales}</span>
+        <span><strong>{r.nom}</strong><small>{r.role}</small></span>
+      </div>
+      <a class="reco-li" href={r.lien} target="_blank" rel="noopener">Voir le profil LinkedIn <span aria-hidden="true">↗</span></a>
+    </dialog>
+  ))}
+</section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.reco[data-reco]').forEach((b) => b.addEventListener('click', () => {
+    const d = document.getElementById('reco-' + b.dataset.reco) as HTMLDialogElement | null;
+    d?.showModal();
+  }));
+  document.querySelectorAll<HTMLDialogElement>('.reco-fenetre').forEach((d) => {
+    d.querySelector('.reco-fermer')?.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  });
+</script>
