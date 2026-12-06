@@ -1041,3 +1041,6 @@ button.revoir-intro:hover { color: #000; border-color: var(--or); }
   .entete.plein { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(0,0,0,0.94) !important; }
   .hero h1 { animation: none !important; background-position: 100% 0; }
 }
+
+/* Typo Instrument Serif : un peu plus d'espace entre les lettres (option A validée par Jeff, 0,02em) */
+h1, h2, .texte > h2, .accroche, .accroche a, .bandeau span, .diapo-titre .sous, .pers-tete .sous { letter-spacing: 0.02em !important; }
