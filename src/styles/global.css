@@ -1054,3 +1054,5 @@ h1, h2, .texte > h2, .accroche, .accroche a, .bandeau span, .diapo-titre .sous, 
 .tel-icone { flex: none; }
 .pied-tel { display: inline-flex; align-items: center; gap: 9px; }
 .pied-tel:hover { color: var(--or-clair); }
+/* Chatbot : styles chargés après la page (public/chatbot.css) */
+.cb:not(.cb-pret) { display: none; }
