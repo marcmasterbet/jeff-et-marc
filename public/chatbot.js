@@ -12,8 +12,8 @@
       setTimeout(() => ['/services/', '/portfolio/'].forEach((u) => fetch(u, { cache: 'reload', credentials: 'same-origin' }).catch(() => {})), 4000);
     }
   } catch {}
-  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=11'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
-  if (document.readyState === 'complete') setTimeout(charger, 2500); else addEventListener('load', () => setTimeout(charger, 2500), { once: true });
+  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=12'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
+  charger(); // dès que la page est lue, sans attendre les images et vidéos
   const $ = (id) => document.getElementById(id);
   const bulle = $('cb-bulle'), accroche = $('cb-accroche');
   let fen, corps, form, champ;
