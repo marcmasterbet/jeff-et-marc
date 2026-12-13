@@ -69,3 +69,10 @@
   .haut-page { bottom: 84px !important; right: 13px !important; }
 }
 @media (prefers-reduced-motion: reduce) { .cb-ecrit span { animation: none; opacity: 0.8; } }
+
+/* Rien du site ne doit être caché par le chat :
+   - pendant l'intro vidéo, le chat attend la fin (le bouton « Passer » reste libre) ;
+   - en bas de chaque page, le pied de page est décalé vers le haut, au-dessus du bouton, de la bulle d'aide et de la flèche. */
+.intro-active .cb, html:has(#intro) .cb { display: none; }
+.pied { padding-bottom: 180px !important; }
+@media (max-width: 759px) { .pied { padding-bottom: 160px !important; } }
