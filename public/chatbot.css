@@ -46,3 +46,5 @@
 }
 @media (prefers-reduced-motion: reduce) { .cb-ecrit span { animation: none; opacity: 0.8; } }
 .cb-bot a[href^="tel"] { white-space: nowrap; }
+.cb-bot .cb-btn { display: flex; width: fit-content; margin: 10px 0 2px !important; text-decoration: none; font-size: 0.8rem !important; color: var(--or-clair); }
+.cb-bot .cb-btn:hover { color: #000; }

@@ -25,6 +25,8 @@ L’adresse IP est utilisée temporairement pour limiter les envois abusifs du f
 
 Si l’utilisateur l’accepte, des données de mesure d’audience sont également collectées via Google Analytics : pages consultées, durée de visite, type d’appareil et de navigateur, provenance de la visite, localisation approximative, ainsi que les clics sur les boutons d’appel à l’action et l’envoi du formulaire de contact.
 
+Si l’utilisateur utilise l’assistant virtuel, ses questions sont transmises à Anthropic afin de générer une réponse. Elles ne sont pas conservées par Agence Web JeGO et ne sont pas utilisées pour entraîner des modèles d’intelligence artificielle. Il est recommandé de ne pas y saisir de données personnelles.
+
 ## Finalités
 
 Ces données sont utilisées uniquement afin de :
@@ -46,6 +48,7 @@ Les données sont accessibles à JEGO, et plus précisément au membre de l’é
 
 - Vercel Inc. (États-Unis) : hébergement du site ;
 - Resend (États-Unis) : envoi des messages du formulaire de contact ;
+- Anthropic (États-Unis) : traitement des questions posées à l’assistant virtuel du site ;
 - Google Ireland Limited / Google LLC : mesure d’audience, uniquement avec le consentement de l’utilisateur.
 
 Les données personnelles ne sont ni vendues ni cédées à des tiers à des fins commerciales.
