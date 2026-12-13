@@ -65,6 +65,8 @@ Cette formule est idéale pour les professionnels qui souhaitent disposer d'une 
 
 Coût total : 1 428 € HT sur 12 mois ou 1 560 € HT sur 24 mois.
 
+Paiement au comptant : bénéficiez de 5 % de remise immédiate
+
 *[Je souhaite créer ma landing page]*
 
 ---
@@ -95,6 +97,8 @@ Cette formule vous permet de disposer d'un véritable site vitrine professionnel
 
 Coût total : 2 388 € HT sur 12 mois ou 2 616 € HT sur 24 mois.
 
+Paiement au comptant : bénéficiez de 5 % de remise immédiate
+
 *[Je souhaite créer mon site vitrine]*
 
 ---
@@ -122,6 +126,8 @@ Cette formule s'adresse aux entreprises et aux commerçants qui souhaitent déve
 - Engagement 24 mois : *189 € HT/mois.*
 
 Coût total : 4 188 € HT sur 12 mois ou 4 536 € HT sur 24 mois.
+
+Paiement au comptant : bénéficiez de 5 % de remise immédiate
 
 *[Je souhaite créer mon site e-commerce]*
 

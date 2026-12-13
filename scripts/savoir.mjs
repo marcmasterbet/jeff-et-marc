@@ -15,6 +15,7 @@ const nettoie = (md) => md
   .replace(/<!--[\s\S]*?-->/g, '')
   .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
   .replace(/\\\n/g, '\n')
+  .replace(/^Paiement au comptant : .*$/gm, '') // règle de Jeff : le chatbot ne communique jamais de remise
   .replace(/0[1-9](?:[ .\u00a0]?\d\d){4}/g, '')
   .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '')
   .replace(/https?:\/\/\S+/g, '')
