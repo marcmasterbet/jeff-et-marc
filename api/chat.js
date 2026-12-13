@@ -1,5 +1,5 @@
 // Chatbot du site : reçoit la conversation, interroge Claude (Haiku) avec les textes du site, renvoie la réponse.
-// Variables Vercel : ANTHROPIC_API_KEY (obligatoire), CALENDLY_URL (lien de prise de rendez-vous de Jeff).
+// Variables Vercel : ANTHROPIC_API_KEY (obligatoire). Lien Calendly de Jeff : https://calendly.com/contact-jeff-framarin/30min (modifiable avec CALENDLY_URL).
 // La clé ne quitte jamais le serveur. Plafond réel : la limite mensuelle fixée dans la console Claude.
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { SAVOIR } from './_savoir.js';
@@ -147,7 +147,7 @@ export default async function handler(req, res) {
         thinking: { type: 'disabled' },
         output_config: { effort: 'low' },
         cache_control: { type: 'ephemeral' },
-        system: consignes(process.env.CALENDLY_URL || ''),
+        system: consignes(process.env.CALENDLY_URL || 'https://calendly.com/contact-jeff-framarin/30min'),
         messages,
       }),
     });
