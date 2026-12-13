@@ -3,7 +3,7 @@
   const racine = document.getElementById('cb');
   if (!racine || racine.dataset.pret) return;
   racine.dataset.pret = '1';
-  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=5'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
+  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=7'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
   if (document.readyState === 'complete') setTimeout(charger, 2500); else addEventListener('load', () => setTimeout(charger, 2500), { once: true });
   const $ = (id) => document.getElementById(id);
   const bulle = $('cb-bulle'), accroche = $('cb-accroche');
@@ -99,7 +99,7 @@
   function ouvrir(etat) {
     monter();
     fen.hidden = !etat;
-    accroche.hidden = true;
+    accroche.hidden = etat;
     racine.classList.toggle('ouvert', etat);
     bulle.setAttribute('aria-expanded', String(etat));
     bulle.setAttribute('aria-label', etat ? 'Fermer la discussion' : 'Ouvrir la discussion');
@@ -110,6 +110,6 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && fen && !fen.hidden) { ouvrir(false); bulle.focus(); } });
   let vu = false;
   try { vu = sessionStorage.getItem('cb-vu') === '1'; } catch {}
-  if (!vu) setTimeout(() => { if (!fen || fen.hidden) accroche.hidden = false; }, 6000);
+  accroche.hidden = false; // bulle d'aide permanente quand la fenêtre est fermée
   accroche.addEventListener('click', () => ouvrir(true));
 })();

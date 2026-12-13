@@ -48,3 +48,16 @@
 .cb-bot a[href^="tel"] { white-space: nowrap; }
 .cb-bot .cb-btn { display: flex; width: fit-content; margin: 10px 0 2px !important; text-decoration: none; font-size: 0.8rem !important; color: var(--or-clair); }
 .cb-bot .cb-btn:hover { color: #000; }
+/* Taille de texte réduite (demande de Jeff) */
+.cb-bot, .cb-moi { font-size: 0.76rem; line-height: 1.5; }
+.cb-bot { padding: 9px 12px; }
+.cb-moi { padding: 8px 12px; }
+.cb-q button { font-size: 0.74rem; padding: 8px 11px; }
+.cb-nom { font-size: 1.15rem; }
+.cb-sous { font-size: 0.68rem; }
+.cb-accroche { font-size: 0.76rem; }
+.cb-champ { font-size: 0.78rem; padding: 9px 11px; }
+.cb-bot .cb-btn { font-size: 0.72rem !important; padding: 7px 14px !important; min-height: 34px; }
+@media (max-width: 600px), (hover: none) { .cb-champ { font-size: 16px; } }
+.cb-accroche { font-size: 0.68rem; line-height: 1.35; padding: 6px 10px; max-width: 190px; border-radius: 10px 10px 3px 10px; }
+@media (max-width: 600px) { .cb-accroche { font-size: 0.66rem; max-width: 170px; } }
