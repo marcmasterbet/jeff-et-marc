@@ -3,7 +3,7 @@
   const racine = document.getElementById('cb');
   if (!racine || racine.dataset.pret) return;
   racine.dataset.pret = '1';
-  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=1'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
+  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=2'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
   if (document.readyState === 'complete') setTimeout(charger, 2500); else addEventListener('load', () => setTimeout(charger, 2500), { once: true });
   const $ = (id) => document.getElementById(id);
   const bulle = $('cb-bulle'), accroche = $('cb-accroche');
@@ -33,6 +33,8 @@
   const enrichir = (t) => echapper(t)
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/(https:\/\/[^\s<)]+[^\s<).,;:!?])/g, (u) => {
+      let hote = ''; try { hote = new URL(u.replace(/&amp;/g, '&')).hostname; } catch {}
+      if (!/(^|\.)(monsitebasque\.fr|calendly\.com)$/.test(hote) && !(racine.dataset.hotes || '').split(',').includes(hote)) return u;
       const interne = u.startsWith('https://monsitebasque.fr');
       const libelle = u.includes('calendly') ? 'Réserver un échange avec Jeff' : interne ? (u.replace('https://monsitebasque.fr', '') || '/') : u.replace(/^https:\/\//, '');
       return `<a href="${u}"${interne ? '' : ' target="_blank" rel="noopener"'}>${libelle}</a>`;
@@ -79,7 +81,8 @@
       const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: fil, site: form.site.value }) });
       const d = await r.json().catch(() => ({}));
       points.remove();
-      if (r.ok && d.reponse) { fil.push({ role: 'assistant', content: d.reponse }); garder(); bulleMsg('assistant', d.reponse); }
+      if (r.ok && d.reponse) { fil.push({ role: 'assistant', content: d.reponse, sig: d.sig }); garder(); bulleMsg('assistant', d.reponse); }
+      else if (d.erreur === 'reprise') { fil = []; garder(); bulleMsg('assistant', ERREURS.defaut); }
       else { fil.pop(); garder(); bulleMsg('assistant', ERREURS[d.erreur] || ERREURS.defaut); }
     } catch {
       points.remove(); fil.pop(); garder(); bulleMsg('assistant', ERREURS.defaut);
