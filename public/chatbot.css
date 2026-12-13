@@ -1,0 +1,78 @@
+/* === Chatbot JeGO (noir et or) — dimensions reprises du Centre d'aide de jego.agency ===
+   Ordinateur : à partir de 760 px de large. Téléphone : en dessous. */
+.cb { position: fixed; right: 0; bottom: 0; width: 0; height: 0; z-index: 80; font-family: var(--texte); }
+.cb-fen[hidden], .cb-accroche[hidden] { display: none !important; }
+.cb-piege, .cb-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
+.cb-bulle:focus-visible, .cb button:focus-visible, .cb a:focus-visible, .cb-champ:focus-visible { outline: 2px solid var(--or-clair); outline-offset: 3px; }
+
+/* Bouton rond (en bas à droite) */
+.cb-bulle { position: fixed; right: 22px; bottom: 22px; width: 68px; height: 68px; border-radius: 50%; border: 2px solid var(--or-clair); background: var(--or); color: #120e06; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 30px rgba(214,169,74,0.35); transition: transform 0.25s, box-shadow 0.25s; }
+.cb-bulle:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(214,169,74,0.5); }
+.cb-i-fermer, .cb.ouvert .cb-i-ouvrir { display: none; }
+.cb.ouvert .cb-i-fermer { display: block; }
+
+/* Bulle d'aide permanente, à gauche du bouton */
+.cb-accroche { position: fixed; right: 102px; bottom: 26px; width: 252px; box-sizing: border-box; margin: 0; padding: 11px 14px; background: #14110b; border: 1.5px solid var(--ligne-or); border-radius: 14px 14px 4px 14px; font-size: 13px; line-height: 1.4; color: var(--creme, #f4ead6); cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+/* Fenêtre */
+.cb-fen { position: fixed; right: 22px; bottom: 104px; width: 400px; height: min(660px, calc(100vh - 130px)); box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(180deg, #14110b, #0b0a08); border: 1.5px solid var(--ligne-or); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); font-size: 13px; line-height: 1.42; }
+
+/* En-tête */
+.cb-tete { height: 57px; box-sizing: border-box; flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid rgba(214,169,74,0.22); }
+.cb-duo { display: flex; flex: none; }
+.cb-duo img { width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; object-fit: cover; border: 1.5px solid #14110b; }
+.cb-duo img + img { margin-left: -11px; }
+.cb-nom { display: block; font-family: var(--serif); font-style: italic; font-size: 18.4px; color: var(--or-clair); letter-spacing: 0.02em; line-height: 1.05; }
+.cb-sous { display: flex; align-items: center; gap: 5px; font-size: 11px; line-height: 1.2; color: #b9ae98; margin-top: 2px; }
+.cb-point { width: 6px; height: 6px; border-radius: 50%; background: #7fd18b; }
+.cb-fermer { margin-left: auto; background: none; border: 0; color: #b9ae98; font-size: 22px; line-height: 1; cursor: pointer; padding: 4px 6px; }
+.cb-fermer:hover { color: var(--or-clair); }
+
+/* Zone des messages */
+.cb-corps { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; overscroll-behavior: contain; }
+.cb-bot, .cb-moi { overflow-wrap: anywhere; }
+.cb-bot { align-self: flex-start; max-width: 90%; box-sizing: border-box; padding: 8px 11px; font-size: 13px; line-height: 1.45; color: var(--creme, #f4ead6); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 13px 13px 13px 4px; }
+.cb-moi { align-self: flex-end; max-width: 80%; box-sizing: border-box; padding: 5px 10px; font-size: 12px; font-weight: 600; line-height: 1.4; color: #120e06; background: var(--or); border-radius: 13px 13px 4px 13px; }
+
+/* Questions toutes prêtes */
+.cb-q { display: flex; flex-direction: column; gap: 5px; }
+.cb-q button { text-align: left; background: transparent; border: 1px solid var(--ligne-or); color: var(--creme, #f4ead6); border-radius: 9px; padding: 6px 10px; font: inherit; font-size: 12px; line-height: 1.35; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.cb-q button:hover { background: var(--or); color: #120e06; border-color: var(--or); }
+
+/* Bouton Calendly (même style que les boutons du site) */
+.cb-bot .cb-btn { display: flex; width: fit-content; min-height: 0; margin: 8px 0 1px !important; padding: 7px 14px !important; font-size: 12.5px !important; text-decoration: none; color: var(--or-clair); }
+.cb-bot .cb-btn:hover { color: #000; }
+
+/* « … » pendant la réponse */
+.cb-ecrit { display: flex; gap: 5px; padding: 11px 13px; }
+.cb-ecrit span { width: 6px; height: 6px; border-radius: 50%; background: var(--or-clair); opacity: 0.4; animation: cb-points 1s infinite; }
+.cb-ecrit span:nth-child(2) { animation-delay: 0.15s; } .cb-ecrit span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes cb-points { 50% { opacity: 1; transform: translateY(-2px); } }
+
+/* Saisie */
+.cb-saisie { flex: none; display: flex; gap: 8px; padding: 9px 12px; border-top: 1px solid rgba(214,169,74,0.22); }
+.cb-champ { flex: 1; min-width: 0; height: 36px; box-sizing: border-box; padding: 7px 11px; border: 1.5px solid var(--ligne-or); border-radius: 10px; font: inherit; font-size: 13.4px; color: var(--creme, #f4ead6); background: #0b0a08; }
+.cb-champ::placeholder { color: #8f8676; }
+.cb-env { width: 36px; height: 36px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--or-clair); background: var(--or); color: #120e06; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.cb-env svg { width: 15px; height: 15px; }
+
+/* Flèche « haut de page » : au-dessus du bouton, effacée quand la fenêtre est ouverte */
+.haut-page { bottom: 104px !important; right: 25px !important; }
+.cb-ouvert .haut-page { opacity: 0 !important; pointer-events: none !important; }
+
+/* Téléphone */
+@media (max-width: 759px) {
+  .cb-bulle { right: 14px; bottom: 14px; width: 60px; height: 60px; }
+  .cb-accroche { right: 82px; bottom: 14px; width: auto; max-width: min(240px, calc(100vw - 156px)); padding: 9px 12px; font-size: 12px; }
+  .cb-fen { left: 8px; right: 8px; bottom: 84px; width: auto; height: calc(100dvh - 100px); border-radius: 16px; }
+  .cb-champ { font-size: 16px; }
+  .haut-page { bottom: 84px !important; right: 13px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .cb-ecrit span { animation: none; opacity: 0.8; } }
+
+/* Rien du site ne doit être caché par le chat :
+   - pendant l'intro vidéo, le chat attend la fin (le bouton « Passer » reste libre) ;
+   - en bas de chaque page, le pied de page est décalé vers le haut, au-dessus du bouton, de la bulle d'aide et de la flèche. */
+.intro-active .cb, html:has(#intro) .cb { display: none; }
+.pied { padding-bottom: 180px !important; }
+@media (max-width: 759px) { .pied { padding-bottom: 160px !important; } }
