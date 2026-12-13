@@ -146,7 +146,7 @@ export default async function handler(req, res) {
       headers: { 'x-api-key': cle, 'anthropic-version': '2026-10-21', 'content-type': 'application/json' },
       body: JSON.stringify({
         model: MODELE,
-        max_tokens: 300,
+        max_tokens: 700,
         thinking: { type: 'disabled' },
         output_config: { effort: 'low' },
         cache_control: { type: 'ephemeral' },
@@ -159,8 +159,14 @@ export default async function handler(req, res) {
       console.error('Claude', r.status, donnees?.error?.type, donnees?.error?.message);
       return res.status(502).json({ erreur: r.status === 429 || r.status === 400 ? 'plafond' : 'ia' });
     }
-    const brut = (donnees.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
-    const texte = nettoyerLiens(brut, calendly).replace(/<[^>]*>/g, '').slice(0, 1500).trim()
+    let brut = (donnees.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
+    if (donnees.stop_reason === 'max_tokens') {
+      // réponse coupée : on s'arrête à la dernière phrase complète et on oriente vers Jeff
+      const fin = Math.max(brut.lastIndexOf('. '), brut.lastIndexOf('.\n'), brut.lastIndexOf(' !'), brut.lastIndexOf(' ?'));
+      brut = (fin > 0 ? brut.slice(0, fin + 1) : brut) + `\n\nPour en savoir plus, le mieux est d'en parler directement avec Jeff : ${calendly}`;
+      console.warn('Réponse coupée (max_tokens)');
+    }
+    const texte = nettoyerLiens(brut, calendly).replace(/<[^>]*>/g, '').slice(0, 2500).trim()
       || "Je n'ai pas de réponse à te proposer. Le plus simple est d'en parler directement avec Jeff : " + calendly;
     return res.status(200).json({ reponse: texte, sig: signer(cle, texte) });
   } catch (e) {
