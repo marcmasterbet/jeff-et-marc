@@ -61,3 +61,14 @@
 @media (max-width: 600px), (hover: none) { .cb-champ { font-size: 16px; } }
 .cb-accroche { font-size: 0.68rem; line-height: 1.35; padding: 6px 10px; max-width: 190px; border-radius: 10px 10px 3px 10px; }
 @media (max-width: 600px) { .cb-accroche { font-size: 0.66rem; max-width: 170px; } }
+/* Mise en page finale : bulle d'aide À GAUCHE de la bulle dorée (même ligne), jamais sur la flèche « haut de page » */
+.cb { pointer-events: none; }
+.cb > * { pointer-events: auto; }
+.cb-accroche { position: absolute; right: 72px; bottom: 12px; width: max-content; max-width: 190px; margin: 0; }
+@media (max-width: 600px) {
+  .cb { left: auto; }
+  .cb-fen { width: calc(100vw - 28px); }
+  .cb-accroche { right: 66px; bottom: 11px; max-width: 165px; }
+}
+/* fenêtre ouverte : la flèche « haut de page » s'efface pour ne rien recouvrir */
+.cb-ouvert .haut-page { opacity: 0 !important; pointer-events: none !important; }
