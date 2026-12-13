@@ -3,7 +3,7 @@
   const racine = document.getElementById('cb');
   if (!racine || racine.dataset.pret) return;
   racine.dataset.pret = '1';
-  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=9'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
+  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=10'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
   if (document.readyState === 'complete') setTimeout(charger, 2500); else addEventListener('load', () => setTimeout(charger, 2500), { once: true });
   const $ = (id) => document.getElementById(id);
   const bulle = $('cb-bulle'), accroche = $('cb-accroche');

@@ -1,74 +1,71 @@
-/* === Chatbot JeGO (noir et or) === */
-.cb { position: fixed; right: 24px; bottom: 24px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; font-family: var(--texte); }
-.cb-bulle { width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--or); color: #120e06; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 30px rgba(214,169,74,0.35); transition: transform 0.25s, box-shadow 0.25s; }
-.cb-bulle:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(214,169,74,0.5); }
+/* === Chatbot JeGO (noir et or) — dimensions reprises du Centre d'aide de jego.agency ===
+   Ordinateur : à partir de 760 px de large. Téléphone : en dessous. */
+.cb { position: fixed; right: 0; bottom: 0; width: 0; height: 0; z-index: 80; font-family: var(--texte); }
+.cb-fen[hidden], .cb-accroche[hidden] { display: none !important; }
+.cb-piege, .cb-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
 .cb-bulle:focus-visible, .cb button:focus-visible, .cb a:focus-visible, .cb-champ:focus-visible { outline: 2px solid var(--or-clair); outline-offset: 3px; }
+
+/* Bouton rond (en bas à droite) */
+.cb-bulle { position: fixed; right: 22px; bottom: 22px; width: 68px; height: 68px; border-radius: 50%; border: 2px solid var(--or-clair); background: var(--or); color: #120e06; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 30px rgba(214,169,74,0.35); transition: transform 0.25s, box-shadow 0.25s; }
+.cb-bulle:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(214,169,74,0.5); }
 .cb-i-fermer, .cb.ouvert .cb-i-ouvrir { display: none; }
 .cb.ouvert .cb-i-fermer { display: block; }
-.cb-accroche { margin: 0; max-width: 250px; background: #14110b; border: 1px solid var(--ligne-or); border-radius: 14px 14px 4px 14px; padding: 12px 14px; font-size: 0.86rem; line-height: 1.45; color: var(--creme, #f4ead6); cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-.cb-fen { width: 380px; height: min(580px, calc(100vh - 120px)); background: linear-gradient(180deg, #14110b, #0b0a08); border: 1px solid var(--ligne-or); border-radius: 22px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
-.cb-fen[hidden], .cb-accroche[hidden] { display: none; }
-.cb-tete { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid rgba(214,169,74,0.22); }
+
+/* Bulle d'aide permanente, à gauche du bouton */
+.cb-accroche { position: fixed; right: 102px; bottom: 26px; width: 252px; box-sizing: border-box; margin: 0; padding: 11px 14px; background: #14110b; border: 1.5px solid var(--ligne-or); border-radius: 14px 14px 4px 14px; font-size: 13px; line-height: 1.4; color: var(--creme, #f4ead6); cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+/* Fenêtre */
+.cb-fen { position: fixed; right: 22px; bottom: 104px; width: 400px; height: min(660px, calc(100vh - 130px)); box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(180deg, #14110b, #0b0a08); border: 1.5px solid var(--ligne-or); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); font-size: 13px; line-height: 1.42; }
+
+/* En-tête */
+.cb-tete { height: 57px; box-sizing: border-box; flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid rgba(214,169,74,0.22); }
 .cb-duo { display: flex; flex: none; }
-.cb-duo img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #14110b; }
-.cb-duo img + img { margin-left: -12px; }
-.cb-nom { display: block; font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--or-clair); letter-spacing: 0.02em; line-height: 1; }
-.cb-sous { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: #b9ae98; margin-top: 4px; }
-.cb-point { width: 7px; height: 7px; border-radius: 50%; background: #7fd18b; }
-.cb-fermer { margin-left: auto; background: none; border: 0; color: #b9ae98; font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 4px 6px; }
+.cb-duo img { width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; object-fit: cover; border: 1.5px solid #14110b; }
+.cb-duo img + img { margin-left: -11px; }
+.cb-nom { display: block; font-family: var(--serif); font-style: italic; font-size: 18.4px; color: var(--or-clair); letter-spacing: 0.02em; line-height: 1.05; }
+.cb-sous { display: flex; align-items: center; gap: 5px; font-size: 11px; line-height: 1.2; color: #b9ae98; margin-top: 2px; }
+.cb-point { width: 6px; height: 6px; border-radius: 50%; background: #7fd18b; }
+.cb-fermer { margin-left: auto; background: none; border: 0; color: #b9ae98; font-size: 22px; line-height: 1; cursor: pointer; padding: 4px 6px; }
 .cb-fermer:hover { color: var(--or-clair); }
-.cb-appel { display: flex; align-items: center; gap: 9px; padding: 10px 16px; font-size: 0.8rem; color: #b9ae98; border-bottom: 1px solid rgba(214,169,74,0.22); text-decoration: none; }
-.cb-appel svg { color: var(--or-clair); flex: none; }
-.cb-appel b { margin-left: auto; color: var(--or-clair); font-weight: 600; white-space: nowrap; }
-.cb-corps { flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; }
-.cb-bot, .cb-moi { font-size: 0.86rem; line-height: 1.5; max-width: 90%; overflow-wrap: anywhere; }
-.cb-bot { align-self: flex-start; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px 14px 14px 4px; padding: 10px 13px; color: var(--creme, #f4ead6); }
-.cb-bot a { color: var(--or-clair); text-decoration: underline; text-underline-offset: 2px; }
-.cb-moi { align-self: flex-end; background: var(--or); color: #120e06; border-radius: 14px 14px 4px 14px; padding: 9px 13px; font-weight: 500; }
-.cb-q { display: flex; flex-direction: column; gap: 8px; }
-.cb-q button { text-align: left; background: transparent; border: 1px solid var(--ligne-or); color: var(--creme, #f4ead6); border-radius: 12px; padding: 9px 12px; font: inherit; font-size: 0.84rem; line-height: 1.35; cursor: pointer; transition: background 0.2s, color 0.2s; }
+
+/* Zone des messages */
+.cb-corps { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; overscroll-behavior: contain; }
+.cb-bot, .cb-moi { overflow-wrap: anywhere; }
+.cb-bot { align-self: flex-start; max-width: 90%; box-sizing: border-box; padding: 8px 11px; font-size: 13px; line-height: 1.45; color: var(--creme, #f4ead6); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 13px 13px 13px 4px; }
+.cb-moi { align-self: flex-end; max-width: 80%; box-sizing: border-box; padding: 5px 10px; font-size: 12px; font-weight: 600; line-height: 1.4; color: #120e06; background: var(--or); border-radius: 13px 13px 4px 13px; }
+
+/* Questions toutes prêtes */
+.cb-q { display: flex; flex-direction: column; gap: 5px; }
+.cb-q button { text-align: left; background: transparent; border: 1px solid var(--ligne-or); color: var(--creme, #f4ead6); border-radius: 9px; padding: 6px 10px; font: inherit; font-size: 12px; line-height: 1.35; cursor: pointer; transition: background 0.2s, color 0.2s; }
 .cb-q button:hover { background: var(--or); color: #120e06; border-color: var(--or); }
-.cb-ecrit { display: flex; gap: 5px; padding: 13px 15px; }
-.cb-ecrit span { width: 7px; height: 7px; border-radius: 50%; background: var(--or-clair); opacity: 0.4; animation: cb-points 1s infinite; }
+
+/* Bouton Calendly (même style que les boutons du site) */
+.cb-bot .cb-btn { display: flex; width: fit-content; min-height: 0; margin: 8px 0 1px !important; padding: 7px 14px !important; font-size: 12.5px !important; text-decoration: none; color: var(--or-clair); }
+.cb-bot .cb-btn:hover { color: #000; }
+
+/* « … » pendant la réponse */
+.cb-ecrit { display: flex; gap: 5px; padding: 11px 13px; }
+.cb-ecrit span { width: 6px; height: 6px; border-radius: 50%; background: var(--or-clair); opacity: 0.4; animation: cb-points 1s infinite; }
 .cb-ecrit span:nth-child(2) { animation-delay: 0.15s; } .cb-ecrit span:nth-child(3) { animation-delay: 0.3s; }
 @keyframes cb-points { 50% { opacity: 1; transform: translateY(-2px); } }
-.cb-saisie { display: flex; gap: 10px; padding: 12px 14px; border-top: 1px solid rgba(214,169,74,0.22); }
-.cb-champ { flex: 1; min-width: 0; border: 1px solid var(--ligne-or); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--creme, #f4ead6); background: #0b0a08; }
+
+/* Saisie */
+.cb-saisie { flex: none; display: flex; gap: 8px; padding: 9px 12px; border-top: 1px solid rgba(214,169,74,0.22); }
+.cb-champ { flex: 1; min-width: 0; height: 36px; box-sizing: border-box; padding: 7px 11px; border: 1.5px solid var(--ligne-or); border-radius: 10px; font: inherit; font-size: 13.4px; color: var(--creme, #f4ead6); background: #0b0a08; }
 .cb-champ::placeholder { color: #8f8676; }
-.cb-env { width: 42px; height: 42px; flex: none; border-radius: 12px; border: 0; background: var(--or); color: #120e06; display: grid; place-items: center; cursor: pointer; }
-.cb-piege, .cb-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
-.haut-page { bottom: 100px !important; }
-@media (max-width: 600px) {
-  .cb { right: 14px; bottom: 14px; left: 14px; align-items: flex-end; }
-  .cb-fen { width: 100%; height: min(560px, calc(100dvh - 100px)); }
-  .cb-bulle { width: 56px; height: 56px; }
-  .haut-page { bottom: 84px !important; right: 14px !important; }
+.cb-env { width: 36px; height: 36px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--or-clair); background: var(--or); color: #120e06; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.cb-env svg { width: 15px; height: 15px; }
+
+/* Flèche « haut de page » : au-dessus du bouton, effacée quand la fenêtre est ouverte */
+.haut-page { bottom: 104px !important; right: 25px !important; }
+.cb-ouvert .haut-page { opacity: 0 !important; pointer-events: none !important; }
+
+/* Téléphone */
+@media (max-width: 759px) {
+  .cb-bulle { right: 14px; bottom: 14px; width: 60px; height: 60px; }
+  .cb-accroche { right: 82px; bottom: 14px; width: auto; max-width: min(240px, calc(100vw - 156px)); padding: 9px 12px; font-size: 12px; }
+  .cb-fen { left: 8px; right: 8px; bottom: 84px; width: auto; height: calc(100dvh - 100px); border-radius: 16px; }
+  .cb-champ { font-size: 16px; }
+  .haut-page { bottom: 84px !important; right: 13px !important; }
 }
 @media (prefers-reduced-motion: reduce) { .cb-ecrit span { animation: none; opacity: 0.8; } }
-.cb-bot a[href^="tel"] { white-space: nowrap; }
-.cb-bot .cb-btn { display: flex; width: fit-content; margin: 10px 0 2px !important; text-decoration: none; font-size: 0.8rem !important; color: var(--or-clair); }
-.cb-bot .cb-btn:hover { color: #000; }
-/* Taille de texte réduite (demande de Jeff) */
-.cb-bot, .cb-moi { font-size: 0.76rem; line-height: 1.5; }
-.cb-bot { padding: 9px 12px; }
-.cb-moi { padding: 8px 12px; }
-.cb-q button { font-size: 0.74rem; padding: 8px 11px; }
-.cb-nom { font-size: 1.15rem; }
-.cb-sous { font-size: 0.68rem; }
-.cb-accroche { font-size: 0.76rem; }
-.cb-champ { font-size: 0.78rem; padding: 9px 11px; }
-.cb-bot .cb-btn { font-size: 0.72rem !important; padding: 7px 14px !important; min-height: 34px; }
-@media (max-width: 600px), (hover: none) { .cb-champ { font-size: 16px; } }
-.cb-accroche { font-size: 0.68rem; line-height: 1.35; padding: 6px 10px; max-width: 190px; border-radius: 10px 10px 3px 10px; }
-@media (max-width: 600px) { .cb-accroche { font-size: 0.66rem; max-width: 170px; } }
-/* Mise en page finale : bulle d'aide À GAUCHE de la bulle dorée (même ligne), jamais sur la flèche « haut de page » */
-.cb { pointer-events: none; }
-.cb > * { pointer-events: auto; }
-.cb-accroche { position: absolute; right: 72px; bottom: 12px; width: max-content; max-width: 190px; margin: 0; }
-@media (max-width: 600px) {
-  .cb { left: auto; }
-  .cb-fen { width: calc(100vw - 28px); }
-  .cb-accroche { right: 66px; bottom: 11px; max-width: 165px; }
-}
-/* fenêtre ouverte : la flèche « haut de page » s'efface pour ne rien recouvrir */
-.cb-ouvert .haut-page { opacity: 0 !important; pointer-events: none !important; }
