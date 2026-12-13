@@ -3,7 +3,7 @@
   const racine = document.getElementById('cb');
   if (!racine || racine.dataset.pret) return;
   racine.dataset.pret = '1';
-  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=3'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
+  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=4'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
   if (document.readyState === 'complete') setTimeout(charger, 2500); else addEventListener('load', () => setTimeout(charger, 2500), { once: true });
   const $ = (id) => document.getElementById(id);
   const bulle = $('cb-bulle'), accroche = $('cb-accroche');
@@ -18,11 +18,12 @@
   }
   const QUESTIONS = JSON.parse(racine.dataset.questions || '[]');
   const ACCUEIL = 'Salut et bienvenue chez JeGO !\n\nTu as une question avant de nous confier ton projet ?\n\nJe suis là pour répondre à tes interrogations et t\u2019aider à y voir plus clair.';
+  const CAL = 'https://calendly.com/contact-jeff-framarin/30min';
   const ERREURS = {
-    trop: 'Tu vas un peu vite ! Patiente une minute, ou appelle-nous au 06 82 10 34 87.',
-    fin: 'Nous avons beaucoup échangé : pour aller plus loin, le mieux est d’en parler directement avec Jeff au 06 82 10 34 87.',
-    plafond: 'Notre assistant fait une pause. Appelle-nous au 06 82 10 34 87 ou écris-nous via la page Contact.',
-    defaut: 'Je n’arrive pas à répondre pour le moment. Appelle-nous au 06 82 10 34 87 ou écris-nous via la page Contact.',
+    trop: 'Tu vas un peu vite ! Patiente une minute avant ta prochaine question.',
+    fin: 'On a beaucoup échangé : pour aller plus loin, le mieux est d\u2019en parler directement avec Jeff : ' + CAL,
+    plafond: 'Notre assistant fait une pause. Pour ta question, le mieux est d\u2019en parler directement avec Jeff : ' + CAL,
+    defaut: 'Je n\u2019arrive pas à répondre pour le moment. Pour ta question, le mieux est d\u2019en parler directement avec Jeff : ' + CAL,
   };
   let fil = [];
   let attente = false;
@@ -32,14 +33,9 @@
   const echapper = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const enrichir = (t) => echapper(t)
     .replace(/\*\*(.+?)\*\*/g, '$1')
-    .replace(/(https:\/\/[^\s<)]+[^\s<).,;:!?])/g, (u) => {
-      let hote = ''; try { hote = new URL(u.replace(/&amp;/g, '&')).hostname; } catch {}
-      if (!/(^|\.)(monsitebasque\.fr|calendly\.com)$/.test(hote) && !(racine.dataset.hotes || '').split(',').includes(hote)) return u;
-      const interne = u.startsWith('https://monsitebasque.fr');
-      const libelle = u.includes('calendly') ? 'Réserver un échange avec Jeff' : interne ? (u.replace('https://monsitebasque.fr', '') || '/') : u.replace(/^https:\/\//, '');
-      return `<a href="${u}"${interne ? '' : ' target="_blank" rel="noopener"'}>${libelle}</a>`;
-    })
-    .replace(/0\d(?:[  ]\d\d){4}/g, (n) => `<a href="tel:+33${n.replace(/\D/g, '').slice(1)}">${n}</a>`)
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/(?:\+33|0)\s*[1-9](?:[\s.\-\u00a0]*\d\d){4}/g, '')
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '')
     .replace(/\n/g, '<br>');
 
   function bulleMsg(role, texte) {

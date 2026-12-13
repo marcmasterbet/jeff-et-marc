@@ -15,6 +15,9 @@ const nettoie = (md) => md
   .replace(/<!--[\s\S]*?-->/g, '')
   .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
   .replace(/\\\n/g, '\n')
+  .replace(/0[1-9](?:[ .\u00a0]?\d\d){4}/g, '')
+  .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '')
+  .replace(/https?:\/\/\S+/g, '')
   .replace(/\n{3,}/g, '\n\n')
   .trim();
 
@@ -25,8 +28,8 @@ const finFaq = services.indexOf('\n## ', debutFaq + 10);
 const faq = nettoie(services.slice(debutFaq, finFaq === -1 ? undefined : finFaq));
 let texte = `=== FAQ OFFICIELLE (à reprendre en priorité, mot pour mot) ===\n\n${faq}`;
 for (const [nom, fichier, url] of pages) {
-  texte += `\n\n=== PAGE « ${nom} » (https://monsitebasque.fr${url}) ===\n\n` + nettoie(readFileSync(`content/pages/${fichier}.md`, 'utf8'));
-  if (fichier === 'portfolio') texte += '\n\nSites réalisés :\n' + SITES.map((s) => `- ${s.titre} : ${s.lien}`).join('\n');
+  texte += `\n\n=== PAGE « ${nom} » ===\n\n` + nettoie(readFileSync(`content/pages/${fichier}.md`, 'utf8'));
+  if (fichier === 'portfolio') texte += '\n\nSites réalisés :\n' + SITES.map((s) => `- ${s.titre}`).join('\n');
 }
 writeFileSync('api/_savoir.js', '// Fichier généré par scripts/savoir.mjs — ne pas modifier à la main.\nexport const SAVOIR = ' + JSON.stringify(texte.trim()) + ';\n');
 console.log('Base du chatbot :', texte.length, 'caractères');
