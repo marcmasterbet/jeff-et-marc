@@ -73,9 +73,7 @@
 /* Rien du site ne doit être caché par le chat :
    - pendant l'intro vidéo, le chat attend la fin (le bouton « Passer » reste libre) ;
    - en bas de chaque page, le pied de page est décalé vers le haut, au-dessus du bouton, de la bulle d'aide et de la flèche. */
-/* Pendant l'intro vidéo de l'accueil : le chat reste visible, au-dessus de l'intro ; le bouton « Passer l'introduction » passe en bas à gauche pour ne pas être caché. */
-.cb { z-index: 90; }
-#intro .intro-passer { right: auto !important; left: 24px !important; }
-@media (max-width: 759px) { #intro .intro-passer { left: 14px !important; bottom: 20px !important; } }
+/* Pendant l'intro vidéo de l'accueil (l'ordinateur) : pas de chat. Il apparaît dès la fin de l'intro. */
+.intro-active .cb, html:has(#intro) .cb { display: none; }
 .pied { padding-bottom: 180px !important; }
 @media (max-width: 759px) { .pied { padding-bottom: 160px !important; } }

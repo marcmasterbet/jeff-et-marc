@@ -12,8 +12,21 @@
       setTimeout(() => ['/services/', '/portfolio/'].forEach((u) => fetch(u, { cache: 'reload', credentials: 'same-origin' }).catch(() => {})), 4000);
     }
   } catch {}
-  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=12'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
+  const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=13'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
   charger(); // dès que la page est lue, sans attendre les images et vidéos
+  // Navigation par le menu (sans rechargement complet) : le site remplace l'en-tête de la page.
+  // 1) on glisse la feuille de style du chat dans la page qui arrive, pour qu'elle ne soit jamais retirée ;
+  document.addEventListener('astro:before-swap', (e) => {
+    const doc = e.newDocument, actuel = document.getElementById('cb-css');
+    if (!doc || !actuel || doc.getElementById('cb-css')) return;
+    const l = doc.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.setAttribute('href', actuel.getAttribute('href'));
+    doc.head.appendChild(l);
+  });
+  // 2) filet de sécurité après le changement de page : style présent, état « ouvert » conservé.
+  document.addEventListener('astro:after-swap', () => {
+    if (!document.getElementById('cb-css')) { racine.classList.remove('cb-pret'); charger(); }
+    document.documentElement.classList.toggle('cb-ouvert', racine.classList.contains('ouvert'));
+  });
   const $ = (id) => document.getElementById(id);
   const bulle = $('cb-bulle'), accroche = $('cb-accroche');
   let fen, corps, form, champ;
