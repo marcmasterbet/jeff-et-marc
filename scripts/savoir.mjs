@@ -18,7 +18,12 @@ const nettoie = (md) => md
   .replace(/\n{3,}/g, '\n\n')
   .trim();
 
-let texte = '';
+// FAQ de la page Services, mise à part pour que le chatbot la reprenne en priorité.
+const services = readFileSync('content/pages/services.md', 'utf8');
+const debutFaq = services.indexOf('## Les réponses à vos questions');
+const finFaq = services.indexOf('\n## ', debutFaq + 10);
+const faq = nettoie(services.slice(debutFaq, finFaq === -1 ? undefined : finFaq));
+let texte = `=== FAQ OFFICIELLE (à reprendre en priorité, mot pour mot) ===\n\n${faq}`;
 for (const [nom, fichier, url] of pages) {
   texte += `\n\n=== PAGE « ${nom} » (https://monsitebasque.fr${url}) ===\n\n` + nettoie(readFileSync(`content/pages/${fichier}.md`, 'utf8'));
   if (fichier === 'portfolio') texte += '\n\nSites réalisés :\n' + SITES.map((s) => `- ${s.titre} : ${s.lien}`).join('\n');
