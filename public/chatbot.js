@@ -3,6 +3,15 @@
   const racine = document.getElementById('cb');
   if (!racine || racine.dataset.pret) return;
   racine.dataset.pret = '1';
+
+  // Correctif du 13/12 : les pages /services/ et /portfolio/ étaient gardées 30 jours par les navigateurs.
+  // Une seule fois par navigateur, on force le rechargement de ces deux pages pour remplacer l'ancienne copie.
+  try {
+    if (!localStorage.getItem('maj-cache-1')) {
+      localStorage.setItem('maj-cache-1', '1');
+      setTimeout(() => ['/services/', '/portfolio/'].forEach((u) => fetch(u, { cache: 'reload', credentials: 'same-origin' }).catch(() => {})), 4000);
+    }
+  } catch {}
   const charger = () => { if (document.getElementById('cb-css')) { racine.classList.add('cb-pret'); return; } const l = document.createElement('link'); l.id = 'cb-css'; l.rel = 'stylesheet'; l.href = '/chatbot.css?v=11'; l.onload = () => racine.classList.add('cb-pret'); document.head.appendChild(l); };
   if (document.readyState === 'complete') setTimeout(charger, 2500); else addEventListener('load', () => setTimeout(charger, 2500), { once: true });
   const $ = (id) => document.getElementById(id);
