@@ -1,11 +1,13 @@
 # Prévient Bing (et les moteurs IndexNow) après chaque mise en ligne réussie en production.
 name: IndexNow
 on:
-  deployment_status:
+  # Vercel signale chaque mise en ligne par un « statut de commit » (pas par un déploiement GitHub).
+  status:
+  workflow_dispatch:
 permissions: {}
 jobs:
   indexnow:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment_status.environment == 'Production'
+    if: github.event_name == 'workflow_dispatch' || (github.event.state == 'success' && github.event.context == 'Vercel' && contains(github.event.branches.*.name, 'main'))
     runs-on: ubuntu-latest
     steps:
       - name: Envoyer les adresses du sitemap à IndexNow
