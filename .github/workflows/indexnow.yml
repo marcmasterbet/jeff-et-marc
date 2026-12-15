@@ -1,0 +1,24 @@
+# Prévient Bing (et les moteurs IndexNow) après chaque mise en ligne réussie en production.
+name: IndexNow
+on:
+  deployment_status:
+permissions: {}
+jobs:
+  indexnow:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment_status.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer les adresses du sitemap à IndexNow
+        env:
+          SITE: monsitebasque.fr
+          CLE: 74cab56168e5734e919f19ab9d7e05a6
+        run: |
+          set -euo pipefail
+          curl -fsS "https://$SITE/$CLE.txt" | grep -qx "$CLE"
+          curl -fsS "https://$SITE/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's/<\/loc>//' > urls.txt
+          test -s urls.txt
+          jq -Rn --arg host "$SITE" --arg key "$CLE" '{host:$host, key:$key, keyLocation:("https://"+$host+"/"+$key+".txt"), urlList:[inputs]}' urls.txt > corps.json
+          code=$(curl -sS -o reponse.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' -H 'Content-Type: application/json; charset=utf-8' --data-binary @corps.json)
+          echo "IndexNow : $code ($(wc -l < urls.txt) adresses)"
+          cat reponse.txt || true
+          test "$code" = 200 -o "$code" = 202
