@@ -16,15 +16,15 @@ export const PAGES = {
     description: "L'Agence Web JeGO associe 15 ans d'expérience en développement web et 20 ans en copywriting pour accompagner les entreprises du Pays Basque.",
   },
   '/services/': {
-    titre: 'Tarifs création de site internet dès 65 € HT/mois | JeGO',
+    titre: 'Création site internet Pays Basque dès 65 € HT/mois | JeGO',
     description: "Landing page, site vitrine ou e-commerce : trois formules de création de sites internet sur mesure au Pays Basque, dès 65 € HT par mois, tout compris.",
   },
   '/portfolio/': {
-    titre: 'Nos réalisations : sites internet créés | Agence Web JeGO',
+    titre: 'Sites internet créés au Pays Basque : nos réalisations | JeGO',
     description: "Découvrez une sélection de sites internet réalisés par l'Agence Web JeGO pour des entreprises, indépendants et associations du Pays Basque et d'ailleurs.",
   },
   '/blog/': {
-    titre: 'Blog : conseils site internet et SEO | Agence Web JeGO',
+    titre: 'Blog création de site internet et SEO au Pays Basque | JeGO',
     description: "Conseils pour créer, rédiger et faire connaître votre site internet : référencement local, copywriting, budget et bonnes pratiques au Pays Basque.",
   },
   '/contact/': {
